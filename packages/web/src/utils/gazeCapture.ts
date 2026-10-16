@@ -12,7 +12,7 @@
  * `mediaTime` for the same frame, so every copy is tied to its metadata by media timestamp
  * rather than by when it happened. Inference is slower than the camera: frames arriving while
  * the model is busy are logged as skipped, and when inference finishes the newest frame is
- * analyzed right away ("catch-up") and matched to its callback afterwards if needed.
+ * analyzed on the next task ("catch-up") and matched to its callback afterwards if needed.
  *
  * `finish()` keeps capturing until a frame newer than the moment the audio stopped being heard
  * arrives, so the end of a clip is not lost to output latency, camera latency and inference.
@@ -378,6 +378,7 @@ export class FrameDrivenGazeCapture {
 	private running = false;
 	private busy = false;
 	private frameCallbackHandle: number | null = null;
+	private catchUpTimer: ReturnType<typeof setTimeout> | null = null;
 	private watchdog: ReturnType<typeof setTimeout> | null = null;
 	private previousKalman: boolean | null = null;
 	/** Newest frame reported by rVFC, processed or not. */
@@ -462,6 +463,10 @@ export class FrameDrivenGazeCapture {
 		if (this.watchdog !== null) {
 			clearTimeout(this.watchdog);
 			this.watchdog = null;
+		}
+		if (this.catchUpTimer !== null) {
+			clearTimeout(this.catchUpTimer);
+			this.catchUpTimer = null;
 		}
 		this.cancelFrameCallback();
 		for (const [context, listener] of this.contextListeners) {
@@ -773,13 +778,28 @@ export class FrameDrivenGazeCapture {
 				if (this.drain?.reached) {
 					this.maybeCompleteDrain();
 				} else {
-					this.maybeCatchUp();
+					this.scheduleCatchUp();
 				}
 			});
 		return true;
 	}
 
-	/** Analyze the video's current frame right away if it is newer than the last one analyzed. */
+	/**
+	 * Catch up on the next task, never straight from the prediction's promise. Without a GPU,
+	 * TF.js runs on its CPU backend, whose predictions are synchronous work that settles through
+	 * microtasks only; chaining catch-ups from there analyzes frame after frame without ever
+	 * returning to the event loop, which freezes the page (no rendering, no input, no `ended`
+	 * event for the audio) for as long as the camera keeps delivering frames.
+	 */
+	private scheduleCatchUp(): void {
+		if (this.catchUpTimer !== null || !this.running) return;
+		this.catchUpTimer = setTimeout(() => {
+			this.catchUpTimer = null;
+			this.maybeCatchUp();
+		}, 0);
+	}
+
+	/** Analyze the video's current frame if it is newer than the last one analyzed. */
 	private maybeCatchUp(): void {
 		if (!this.running || this.busy) return;
 		this.processFrame(null);
