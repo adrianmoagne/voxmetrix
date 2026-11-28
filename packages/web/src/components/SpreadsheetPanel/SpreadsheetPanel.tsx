@@ -7,11 +7,13 @@ import type { IMedia } from "@/@types";
 import { ModalId, ModalSizes } from "@/@types";
 import { Modals } from "@/components";
 import { blockEditorActions, type StoreDispatch, type StoreState } from "@/store";
+import { useConfirm } from "@/hooks";
 import S from "./SpreadsheetPanel.styles";
 
 const SpreadsheetPanel: React.FC = () => {
 	const dispatch = useDispatch<StoreDispatch>();
 	const { createModal } = useModal();
+	const confirm = useConfirm();
 	const { blocks, spreadsheet, selectedBlockUid } = useSelector((s: StoreState) => s.blockEditor);
 
 	const [editingColKey, setEditingColKey] = useState<string | null>(null);
@@ -50,6 +52,41 @@ const SpreadsheetPanel: React.FC = () => {
 			setEditingColKey(null);
 		},
 		[spreadsheet.columns, dispatch]
+	);
+
+	const handleRemoveColumn = useCallback(
+		async (key: string) => {
+			const filled = spreadsheet.rows.filter((row) => (row.values[key] ?? "").trim() !== "").length;
+			if (filled > 0) {
+				const confirmed = await confirm({
+					title: "Delete column",
+					message: `Delete the column "${key}"? Its values in ${filled} row${filled === 1 ? "" : "s"} will be lost, and entities bound to it will show nothing.`,
+					confirmLabel: "Delete column",
+					danger: true,
+				});
+				if (!confirmed) return;
+			}
+			dispatch(blockEditorActions.removeColumn(key));
+		},
+		[confirm, dispatch, spreadsheet.rows]
+	);
+
+	const handleRemoveRow = useCallback(
+		async (rowUid: string, rowNumber: number) => {
+			const row = spreadsheet.rows.find((r) => r.uid === rowUid);
+			const hasValues = Object.values(row?.values ?? {}).some((value) => value.trim() !== "");
+			if (hasValues) {
+				const confirmed = await confirm({
+					title: "Delete row",
+					message: `Delete trial row ${rowNumber} and its values?`,
+					confirmLabel: "Delete row",
+					danger: true,
+				});
+				if (!confirmed) return;
+			}
+			dispatch(blockEditorActions.removeRow(rowUid));
+		},
+		[confirm, dispatch, spreadsheet.rows]
 	);
 
 	const handleOpenMediaFill = useCallback(
@@ -161,8 +198,8 @@ const SpreadsheetPanel: React.FC = () => {
 										</S.ColFillBtn>
 										<S.ColDeleteBtn
 											className="col-delete"
-											onClick={() => dispatch(blockEditorActions.removeColumn(col.key))}
-											title="Remove column"
+											onClick={() => void handleRemoveColumn(col.key)}
+											title={`Delete column ${col.key}`}
 										>
 											<X size={10} />
 										</S.ColDeleteBtn>
@@ -346,8 +383,8 @@ const SpreadsheetPanel: React.FC = () => {
 										</S.RowActionBtn>
 										<S.RowDeleteBtn
 											className="row-delete"
-											onClick={() => dispatch(blockEditorActions.removeRow(row.uid))}
-											title="Remove row"
+											onClick={() => void handleRemoveRow(row.uid, idx + 1)}
+											title={`Delete row ${idx + 1}`}
 										>
 											<X size={10} />
 										</S.RowDeleteBtn>

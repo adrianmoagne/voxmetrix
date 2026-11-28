@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Menu, Plus, Trash2, Edit3, ChevronDown, ChevronRight, Monitor } from "react-feather";
-import type { StepEntity } from "@/@types/screen.model";
+import type { BlockEntity, StepEntity } from "@/@types/screen.model";
+import { useConfirm } from "@/hooks";
 import { blockEditorActions, type StoreDispatch, type StoreState } from "@/store";
 import { StepCatalogStyles as SC, STEP_ICON, STEP_LABEL, STEP_DESCRIPTION, CATALOG_STEPS, stepColors, makeStep } from "@/components/StepCatalog";
 import S from "./BlocksView.styles";
@@ -15,6 +16,7 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 	const dispatch = useDispatch<StoreDispatch>();
 	const { blocks } = useSelector((s: StoreState) => s.blockEditor);
 	const [collapsedBlocks, setCollapsedBlocks] = useState<Set<string>>(new Set());
+	const confirm = useConfirm();
 
 	const toggleBlock = (uid: string) => {
 		const next = new Set(collapsedBlocks);
@@ -30,9 +32,27 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 		if (kind === "Screen") onEditStep(blockUid, step.uid);
 	};
 
-	const handleDeleteStep = (blockUid: string, stepUid: string) => {
+	const handleDeleteStep = async (blockUid: string, step: StepEntity) => {
+		const confirmed = await confirm({
+			title: "Delete step",
+			message: `Delete the step "${step.name}"? It is only removed for good once you save the experiment.`,
+			confirmLabel: "Delete step",
+			danger: true,
+		});
+		if (!confirmed) return;
 		dispatch(blockEditorActions.selectBlock(blockUid));
-		dispatch(blockEditorActions.removeStep(stepUid));
+		dispatch(blockEditorActions.removeStep(step.uid));
+	};
+
+	const handleDeleteBlock = async (block: BlockEntity) => {
+		const count = block.steps.length;
+		const confirmed = await confirm({
+			title: "Delete block",
+			message: `Delete the block "${block.name}" and its ${count} step${count === 1 ? "" : "s"}? It is only removed for good once you save the experiment.`,
+			confirmLabel: "Delete block",
+			danger: true,
+		});
+		if (confirmed) dispatch(blockEditorActions.removeBlock(block.uid));
 	};
 
 	return (
@@ -60,7 +80,7 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 							{blocks.length > 1 && (
 								<S.IconButton
 									className="hover-action danger"
-									onClick={() => dispatch(blockEditorActions.removeBlock(block.uid))}
+									onClick={() => void handleDeleteBlock(block)}
 									title="Delete block"
 								>
 									<Trash2 size={16} />
@@ -96,7 +116,7 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 
 											<S.IconButton
 												className="hover-action danger"
-												onClick={(e) => { e.stopPropagation(); handleDeleteStep(block.uid, step.uid); }}
+												onClick={(e) => { e.stopPropagation(); void handleDeleteStep(block.uid, step); }}
 												title="Delete step"
 											>
 												<Trash2 size={14} />

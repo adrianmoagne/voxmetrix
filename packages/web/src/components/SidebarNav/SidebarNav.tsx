@@ -1,7 +1,7 @@
 import { Pages, type SidebarNavItem } from "@/@types";
 import { useI18nContext } from "@/i18n/i18n-react";
 import { Typography } from "@leux/ui";
-import { Edit, Folder, Image, Tool } from "react-feather";
+import { Folder, Image } from "react-feather";
 import { useLocation, useNavigate } from "react-router";
 import S from "./SidebarNav.styles";
 import { useSelector } from "react-redux";
@@ -17,16 +17,6 @@ const items: SidebarNavItem[] = [
 		path: Pages.Medias,
 		label: "Medias",
 		icon: <Image strokeWidth={1.5} className="icon" />,
-	},
-	{
-		path: Pages.Forms,
-		label: "Forms",
-		icon: <Edit strokeWidth={1.5} className="icon" />,
-	},
-	{
-		path: Pages.Builder,
-		label: "Build",
-		icon: <Tool strokeWidth={1.5} className="icon" />,
 	},
 ];
 

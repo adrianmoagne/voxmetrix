@@ -97,6 +97,52 @@ const ActionButton = styled.button<{ $variant?: "primary" | "run" }>`
 						background: ${theme.main.backgroundTwo};
 					}
 			  `}
+
+	&:disabled {
+		opacity: 0.6;
+		cursor: progress;
+	}
+`;
+
+const BackLink = styled.button`
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: ${({ theme }) => theme.main.textTwo};
+	font-family: "DM Sans", sans-serif;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	max-width: 220px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+
+	&:hover {
+		background: ${({ theme }) => theme.main.backgroundTwo};
+		color: ${({ theme }) => theme.main.textOne};
+	}
+`;
+
+const SaveStatus = styled.span`
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-family: "DM Sans", sans-serif;
+	font-size: 12px;
+	color: ${({ theme }) => theme.main.textTwo};
+	white-space: nowrap;
+`;
+
+const UnsavedDot = styled.span`
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: ${({ theme }) => theme.main.warning};
 `;
 
 const Shell = styled.div`
@@ -154,14 +200,17 @@ const Content = styled.main`
 	background: ${({ theme }) => theme.main.backgroundOne};
 `;
 
-const SaveToast = styled.div<{ $visible: boolean }>`
+const SaveToast = styled.div<{ $visible: boolean; $tone: "success" | "error" }>`
 	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	max-width: 360px;
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	padding: 10px 18px;
 	border-radius: 8px;
-	background: ${({ theme }) => theme.main.textOne};
+	background: ${({ theme, $tone }) => ($tone === "error" ? theme.main.danger : theme.main.textOne)};
 	color: ${({ theme }) => theme.main.white};
 	font-family: "DM Sans", sans-serif;
 	font-size: 13px;
@@ -179,6 +228,9 @@ export default {
 	TopBar,
 	ExperimentName,
 	ActionButton,
+	BackLink,
+	SaveStatus,
+	UnsavedDot,
 	Shell,
 	Sidebar,
 	SidebarItem,

@@ -1,11 +1,4 @@
-import axios, { AxiosError } from "axios";
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function errToAxiosError(err: any): AxiosError {
-	const { message, code, config, request, response } = err;
-
-	return new AxiosError(message, code, config, request, response);
-}
+import axios from "axios";
 
 export const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 

@@ -16,21 +16,6 @@ export enum Endpoints {
 	MediaUpdate = "/media/:id",
 	MediaDelete = "/media/:id",
 
-	//Form
-	FormsCreate = "/forms",
-	FormsList = "/forms",
-	FormsListById = "/forms/:id",
-	FormsUpdate = "/forms/:id",
-	FormsDelete = "/forms/:id",
-
-	//Screen
-	ScreenCreate = "/screen",
-	ScreenList = "/screen",
-	ScreenListById = "/screen/:id",
-	ScreenUpdate = "/screen/:id",
-	ScreenDelete = "/screen/:id",
-	ScreenFromTemplate = "/screen/from-template",
-
 	//Experiment
 	ExperimentCreate = "/experiments",
 	ExperimentList = "/experiments",

@@ -8,8 +8,9 @@ import { Pages } from "@/@types";
 import type { StoreDispatch, StoreState } from "@/store";
 import { useDispatch, useSelector } from "react-redux";
 import { duplicateExperiment, importExperiment, projectActions } from "@/store";
-import { AlertCircle, Copy, Download, Trash2, Upload } from "react-feather";
+import { Copy, Download, MoreHorizontal, Send, Trash2, Upload } from "react-feather";
 import { IconButton } from "@/components";
+import { useConfirm } from "@/hooks";
 import { useTheme } from "@emotion/react"
 import { useModal } from "@leux/ui";
 import { ModalId, ModalSizes } from "@/@types";
@@ -29,6 +30,7 @@ const ProjectDetail: React.FC = () => {
 	const dispatch = useDispatch<StoreDispatch>();
 	const theme = useTheme();
 	const { createModal } = useModal();
+	const confirm = useConfirm();
 	const [duplicatingId, setDuplicatingId] = useState<string | null>(null);
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -45,6 +47,16 @@ const ProjectDetail: React.FC = () => {
 			width: ModalSizes.InviteParticipants,
 			footer: null,
 		});
+	};
+
+	const handleDelete = async (experiment: IExperiment) => {
+		const confirmed = await confirm({
+			title: "Delete experiment",
+			message: `"${experiment.alias}" will be permanently deleted, together with all its participant results and gaze recordings. This can't be undone. Export it first if you may need it again.`,
+			confirmLabel: "Delete experiment",
+			danger: true,
+		});
+		if (confirmed) dispatch(projectActions.deleteExperiment(experiment._id));
 	};
 
 	const handleDuplicate = async (experimentId: string) => {
@@ -172,8 +184,8 @@ const ProjectDetail: React.FC = () => {
 										<Dropdown.Root
 											variant="outlined"
 											anchor={
-												<IconButton>
-													<AlertCircle size={20} color={theme.main.tertiary} fill={theme.main.tertiaryGhost} />
+												<IconButton title="Experiment actions">
+													<MoreHorizontal size={20} color={theme.main.tertiary} />
 												</IconButton>
 											}>
 											<Dropdown.Item
@@ -194,26 +206,21 @@ const ProjectDetail: React.FC = () => {
 												Export
 											</Dropdown.Item>
 											<Dropdown.Item
-
-												onClick={
-													() => {
-														dispatch(projectActions.deleteExperiment(exp._id));
-													}
-												}
-											>
-												<Trash2 color={theme.main.danger} size={20} />
-
-											</Dropdown.Item>
-											<Dropdown.Item
 												onClick={() => {
 													openInvitationModal(exp._id, exp.alias);
 												}}
 											>
+												<Send color={theme.main.tertiary} size={20} />
 												Invite Participants
 											</Dropdown.Item>
-
-
-
+											<Dropdown.Item
+												onClick={() => {
+													void handleDelete(exp);
+												}}
+											>
+												<Trash2 color={theme.main.danger} size={20} />
+												<span style={{ color: theme.main.danger }}>Delete</span>
+											</Dropdown.Item>
 										</Dropdown.Root>
 									</S.Cell>
 								</Table.BodyCell>
@@ -222,6 +229,11 @@ const ProjectDetail: React.FC = () => {
 						))}
 				</Table.Body>
 			</Table.Root>
+			{project.experiments.length === 0 && (
+				<Typography variant="body-2" textColor="placeholder" customStyles={{ textAlign: "center" }}>
+					No experiments yet. Create one with New Experiment, or Import an exported experiment file.
+				</Typography>
+			)}
 		</S.Container>
 	);
 };

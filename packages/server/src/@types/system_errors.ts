@@ -10,15 +10,6 @@ export enum SystemErrors {
 	NO_FILE_UPLOADED = "No file uploaded",
 	UNSUPPORTED_FILE_TYPE = "Unsupported file type",
 
-	// Screen
-	TEMPLATE_NOT_FOUND = "Template not found",
-	TEMPLATE_HAS_NO_TEMPLATE_ITEMS = "Template has no template items",
-	NO_ASSETS_PROVIDED = "No assets provided",
-	NO_SCREENS_PROVIDED = "No screens provided. Please provide a screens array.",
-	MISSING_KEY_IN_SCREEN = "Screen is missing required key",
-	MISSING_ASSETS_FOR_TYPE_IMAGE = "Missing assets for type IMAGE",
-	MISSING_ASSETS_FOR_TYPE_AUDIO = "Missing assets for type AUDIO",
-
 	// Experiment
 	INVALID_EXPERIMENT_DATA = "Invalid experiment data",
 	INVALID_EXPERIMENT_DEFINITION = "Invalid experiment definition",

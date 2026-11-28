@@ -11,6 +11,7 @@ import type {
 } from "@/@types/screen.model";
 import type { ItemPosition } from "@/@types";
 import { screenEntityEditorActions, type StoreDispatch, type StoreState } from "@/store";
+import { useConfirm } from "@/hooks";
 import { getPositionsMap } from "@/utils/gridPositions";
 import ScreenEntityRenderer from "@/components/ScreenEntityRenderer/ScreenEntityRenderer";
 import { screenHasAudioProgress } from "@/utils/audioProgressUtils";
@@ -132,6 +133,7 @@ const ScreenEntityEditor: React.FC<ScreenEntityEditorProps> = ({
 }) => {
 	const dispatch = useDispatch<StoreDispatch>();
 	const editorState = useSelector((state: StoreState) => state.screenEntityEditor);
+	const confirm = useConfirm();
 
 	const [activeTab, setActiveTab] = useState<PanelTab>("children");
 	const [selectedUid, setSelectedUid] = useState<string | null>(null);
@@ -165,11 +167,19 @@ const ScreenEntityEditor: React.FC<ScreenEntityEditorProps> = ({
 	}, []);
 
 	const handleDeleteChild = useCallback(
-		(uid: string) => {
+		async (uid: string) => {
+			const child = editorState.children.find((c) => c.uid === uid);
+			const confirmed = await confirm({
+				title: "Delete entity",
+				message: `Delete "${child?.name ?? "this entity"}" from the screen?`,
+				confirmLabel: "Delete entity",
+				danger: true,
+			});
+			if (!confirmed) return;
 			dispatch(screenEntityEditorActions.removeChild(uid));
 			if (selectedUid === uid) setSelectedUid(null);
 		},
-		[dispatch, selectedUid]
+		[confirm, dispatch, editorState.children, selectedUid]
 	);
 
 	const handleAddChild = useCallback(
@@ -189,9 +199,16 @@ const ScreenEntityEditor: React.FC<ScreenEntityEditorProps> = ({
 	);
 
 	const handleToggleBehavior = useCallback(
-		(kind: ScreenBehaviorEntity["kind"]) => {
+		async (kind: ScreenBehaviorEntity["kind"]) => {
 			const existing = editorState.behaviors.find((b) => b.kind === kind);
 			if (existing) {
+				const confirmed = await confirm({
+					title: "Remove behavior",
+					message: `Remove "${existing.name}" from this screen? Its settings will be lost.`,
+					confirmLabel: "Remove",
+					danger: true,
+				});
+				if (!confirmed) return;
 				dispatch(screenEntityEditorActions.removeBehavior(existing.uid));
 				if (selectedUid === existing.uid) setSelectedUid(null);
 			} else {
@@ -201,7 +218,7 @@ const ScreenEntityEditor: React.FC<ScreenEntityEditorProps> = ({
 				setActiveTab("properties");
 			}
 		},
-		[dispatch, editorState.behaviors, selectedUid]
+		[confirm, dispatch, editorState.behaviors, selectedUid]
 	);
 
 	const handleMoveEntity = useCallback(

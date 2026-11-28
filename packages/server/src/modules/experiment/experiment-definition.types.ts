@@ -2,8 +2,6 @@
 
 export type GridType = "1x1" | "2x2" | "3x3";
 export type GridSubtype = "equal" | "v_centered" | "h_centered";
-export type ScreenItemType = "media" | "form" | "text" | "template";
-export type TemplateType = "image" | "audio" | "text";
 export type ScreenItemPosition = "center" | "left" | "right";
 export type ItemPosition = ScreenItemPosition;
 export type ItemArea = "heading" | "content" | "footer";

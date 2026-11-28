@@ -1,62 +1,58 @@
-import { useMemo, useRef, useState } from "react";
-import { useParams } from "react-router";
-import { useSelector } from "react-redux";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
 import type { ExperimentDefinition } from "@/@types/screen.model";
-import type { IProject } from "@/@types";
-import type { StoreState } from "@/store";
+import { Pages, type IProject } from "@/@types";
+import { projectActions, type StoreDispatch, type StoreState } from "@/store";
 import { ExperimentEditor } from "@/components/ExperimentEditor";
 import ExperimentEngineRuntime from "@/pages/ExperimentParticipantRuntime/ExperimentEngineRuntime";
 import { ExperimentService } from "@/api/services";
 
 const ExperimentCreate: React.FC = () => {
 	const { id: projectId } = useParams<{ id: string }>();
-	const project = useSelector((state: StoreState) =>
-		state.project.projects.find((p: IProject) => p._id === projectId)
-	);
+	const navigate = useNavigate();
+	const dispatch = useDispatch<StoreDispatch>();
+	const projects = useSelector((state: StoreState) => state.project.projects);
+	const project = projects.find((p: IProject) => p._id === projectId);
+
+	useEffect(() => {
+		if (projects.length === 0) dispatch(projectActions.fetchProjects());
+	}, [dispatch, projects.length]);
 
 	const initialExperiment = useMemo<ExperimentDefinition>(
 		() => ({
 			schemaVersion: 2,
 			uid: crypto.randomUUID(),
-			name: project?.alias ?? "New Experiment",
+			name: "New Experiment",
 			description: "",
 			blocks: [],
 			spreadsheet: { columns: [], rows: [] },
 		}),
-		[project?.alias]
+		[]
 	);
 
 	const [draft, setDraft] = useState<ExperimentDefinition>(initialExperiment);
 	const [isPreviewing, setIsPreviewing] = useState(false);
-	const experimentIdRef = useRef<string | null>(null);
+
+	const goToProject = () => {
+		if (projectId) navigate(Pages.ProjectDetail.replace(":id", projectId));
+		else navigate(Pages.Projects);
+	};
 
 	const handleSave = async (def: ExperimentDefinition) => {
-		setDraft(def);
-
-		try {
-			if (experimentIdRef.current) {
-				await ExperimentService.updateExperiment(experimentIdRef.current, {
-					alias: def.name,
-					description: def.description,
-					definition: def,
-				});
-			} else {
-				if (!projectId) return;
-				const res = await ExperimentService.createExperiment({
-					alias: def.name,
-					description: def.description,
-					status: "draft",
-					project_id: projectId,
-					definition: def,
-				});
-				const newId = res.data?.content?.id;
-				if (newId) {
-					experimentIdRef.current = String(newId);
-				}
-			}
-		} catch (err) {
-			console.error("Failed to save experiment:", err);
-		}
+		if (!projectId) throw new Error("Missing project id");
+		const res = await ExperimentService.createExperiment({
+			alias: def.name,
+			description: def.description,
+			status: "draft",
+			project_id: projectId,
+			definition: def,
+		});
+		const newId = res.data?.content?.id;
+		if (!newId) throw new Error("Experiment was not created");
+		dispatch(projectActions.fetchProjects());
+		// Continue on the experiment's own page so results, reloads and links work from now on.
+		navigate(Pages.Experiment.replace(":id", String(newId)), { replace: true });
 	};
 
 	if (isPreviewing) {
@@ -76,11 +72,13 @@ const ExperimentCreate: React.FC = () => {
 		<div style={{ flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }}>
 			<ExperimentEditor
 				experiment={draft}
+				savedExperiment={initialExperiment}
 				onSave={handleSave}
 				onRun={(def) => {
 					setDraft(def);
 					setIsPreviewing(true);
 				}}
+				backLink={{ label: project?.alias ?? "Project", onClick: goToProject }}
 			/>
 		</div>
 	);

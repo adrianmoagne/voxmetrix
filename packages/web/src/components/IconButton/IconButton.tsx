@@ -12,6 +12,7 @@ interface IconButtonProps {
 	onlyIcon?: boolean;
 	fillIcon?: boolean;
 	colorScheme?: LeColorScheme;
+	title?: string;
 }
 
 const IconButton: React.FC<IconButtonProps> = ({

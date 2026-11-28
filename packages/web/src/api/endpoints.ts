@@ -13,9 +13,6 @@ export const Endpoints = {
 	Projects: "/api/projects",
 	ProjectById: "/api/projects/:id",
 
-	// Forms
-	Forms: "/api/forms",
-	FormById: "/api/forms/:id",
 
 	// Experiments
 	Experiments: "/api/experiments",

@@ -27,30 +27,6 @@ const en = {
 			ConfirmPassword: "Confirm Password",
 		},
 	},
-	Forms: {
-		Title: "Forms",
-		Subtitle: "Manage forms and results.",
-		Filters: {
-			All: "All",
-			InUse: "In Use",
-			Status: "Status",
-			Disabled: "Disabled",
-			Enabled: "Enabled",
-		},
-		Headers: {
-			ID: "ID",
-			Alias: "Alias",
-			Items: "Items",
-			UsedIn: "Used in",
-			Results: "Results",
-			Status: "Status",
-			CreatedAt: "Created at",
-			Actions: "Actions",
-		},
-		Buttons: {
-			Build: "Build",
-		},
-	},
 	Medias: {
 		Title: "Medias",
 		Subtitle: "See all your images and audio files.",
@@ -61,24 +37,6 @@ const en = {
 			InUse: "In Use",
 			Name: "Name",
 			Size: "Size",
-		},
-	},
-	Build: {
-		Title: "Build",
-		Subtitle: "Panel to create screens and forms.",
-		Filters: {
-			All: "All",
-			Mine: "Mine",
-		},
-		Headers: {
-			ID: "ID",
-			Alias: "Alias",
-			Experiments: "Experiments",
-			UsedIn: "Used in",
-			Status: "Status",
-			CreatedAt: "Created at",
-			Participants: "Participants",
-			Actions: "Actions",
 		},
 	},
 	Modals: {
@@ -128,16 +86,12 @@ const en = {
 		Nav: {
 			Projects: "Projects",
 			Medias: "Medias",
-			Forms: "Forms",
-			Build: "Build",
 		},
 	},
 	Breadcrumbs: {
 		admin: "Admin",
 		projects: "Projects",
 		medias: "Medias",
-		forms: "Forms",
-		builder: "Build",
 		create: "Create",
 		edit: "Edit",
 	},

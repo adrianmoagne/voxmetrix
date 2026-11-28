@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 
-const Wrapper = styled.div`
+const Wrapper = styled.nav`
 	display: flex;
 	flex-direction: row;
 	gap: 6px;
@@ -18,7 +18,24 @@ const Item = styled.div`
 	}
 `;
 
+const Link = styled.button`
+	border: none;
+	background: transparent;
+	padding: 0;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	color: ${({ theme }) => theme.main.placeholder};
+	cursor: pointer;
+
+	&:hover {
+		color: ${({ theme }) => theme.main.primary};
+		text-decoration: underline;
+	}
+`;
+
 export default {
 	Wrapper,
 	Item,
-};
+	Link,
+};

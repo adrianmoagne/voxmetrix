@@ -43,6 +43,12 @@ const cloneScreenBehavior = (
 		};
 	}
 
+	if (clone.kind === "ShuffleStimuli") {
+		clone.props.entityUids = (clone.props.entityUids ?? []).map(
+			(uid) => childUidMap.get(uid) ?? uid
+		);
+	}
+
 	return clone;
 };
 

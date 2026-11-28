@@ -4,6 +4,7 @@ import st from "supertest";
 import { server } from "../../app";
 import { buildAuthCookie } from "../../test-utils/auth";
 import { ExperimentModel } from "../experiment/experiment.model";
+import { ProjectModel } from "../project/project.model";
 import { decodeStored } from "./gaze-columns";
 import { GazeCaptureModel } from "./gaze-capture.model";
 import { ResultModel } from "./result.model";
@@ -70,6 +71,7 @@ describe("Result routes", () => {
 	beforeEach(async () => {
 		await Promise.all([
 			ExperimentModel.deleteMany({}),
+			ProjectModel.deleteMany({}),
 			ResultModel.deleteMany({}),
 			GazeCaptureModel.deleteMany({}),
 		]);
@@ -166,5 +168,25 @@ describe("Result routes", () => {
 		expect(res.statusCode).toBe(204);
 		expect(await GazeCaptureModel.countDocuments()).toBe(0);
 		expect(await ResultModel.countDocuments()).toBe(0);
+	});
+
+	it("deletes gaze captures with their project", async () => {
+		const experiment = await createExperiment();
+		const project = await ProjectModel.create({
+			alias: "Gaze project",
+			owner: ownerId,
+			experiments: [experiment._id],
+		});
+		await submit(experiment._id);
+		expect(await GazeCaptureModel.countDocuments()).toBe(1);
+
+		const res = await st(server.app)
+			.delete(`/api/projects/${project._id}`)
+			.set("Cookie", ownerCookie);
+
+		expect(res.statusCode).toBe(204);
+		expect(await GazeCaptureModel.countDocuments()).toBe(0);
+		expect(await ResultModel.countDocuments()).toBe(0);
+		expect(await ExperimentModel.countDocuments()).toBe(0);
 	});
 });

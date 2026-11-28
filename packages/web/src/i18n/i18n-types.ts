@@ -88,78 +88,6 @@ type RootTranslation = {
 			ConfirmPassword: string
 		}
 	}
-	Forms: {
-		/**
-		 * F​o​r​m​s
-		 */
-		Title: string
-		/**
-		 * M​a​n​a​g​e​ ​f​o​r​m​s​ ​a​n​d​ ​r​e​s​u​l​t​s​.
-		 */
-		Subtitle: string
-		Filters: {
-			/**
-			 * A​l​l
-			 */
-			All: string
-			/**
-			 * I​n​ ​U​s​e
-			 */
-			InUse: string
-			/**
-			 * S​t​a​t​u​s
-			 */
-			Status: string
-			/**
-			 * D​i​s​a​b​l​e​d
-			 */
-			Disabled: string
-			/**
-			 * E​n​a​b​l​e​d
-			 */
-			Enabled: string
-		}
-		Headers: {
-			/**
-			 * I​D
-			 */
-			ID: string
-			/**
-			 * A​l​i​a​s
-			 */
-			Alias: string
-			/**
-			 * I​t​e​m​s
-			 */
-			Items: string
-			/**
-			 * U​s​e​d​ ​i​n
-			 */
-			UsedIn: string
-			/**
-			 * R​e​s​u​l​t​s
-			 */
-			Results: string
-			/**
-			 * S​t​a​t​u​s
-			 */
-			Status: string
-			/**
-			 * C​r​e​a​t​e​d​ ​a​t
-			 */
-			CreatedAt: string
-			/**
-			 * A​c​t​i​o​n​s
-			 */
-			Actions: string
-		}
-		Buttons: {
-			/**
-			 * B​u​i​l​d
-			 */
-			Build: string
-		}
-	}
 	Medias: {
 		/**
 		 * M​e​d​i​a​s
@@ -194,60 +122,6 @@ type RootTranslation = {
 			 * S​i​z​e
 			 */
 			Size: string
-		}
-	}
-	Build: {
-		/**
-		 * B​u​i​l​d
-		 */
-		Title: string
-		/**
-		 * P​a​n​e​l​ ​t​o​ ​c​r​e​a​t​e​ ​s​c​r​e​e​n​s​ ​a​n​d​ ​f​o​r​m​s​.
-		 */
-		Subtitle: string
-		Filters: {
-			/**
-			 * A​l​l
-			 */
-			All: string
-			/**
-			 * M​i​n​e
-			 */
-			Mine: string
-		}
-		Headers: {
-			/**
-			 * I​D
-			 */
-			ID: string
-			/**
-			 * A​l​i​a​s
-			 */
-			Alias: string
-			/**
-			 * E​x​p​e​r​i​m​e​n​t​s
-			 */
-			Experiments: string
-			/**
-			 * U​s​e​d​ ​i​n
-			 */
-			UsedIn: string
-			/**
-			 * S​t​a​t​u​s
-			 */
-			Status: string
-			/**
-			 * C​r​e​a​t​e​d​ ​a​t
-			 */
-			CreatedAt: string
-			/**
-			 * P​a​r​t​i​c​i​p​a​n​t​s
-			 */
-			Participants: string
-			/**
-			 * A​c​t​i​o​n​s
-			 */
-			Actions: string
 		}
 	}
 	Modals: {
@@ -398,14 +272,6 @@ type RootTranslation = {
 			 * M​e​d​i​a​s
 			 */
 			Medias: string
-			/**
-			 * F​o​r​m​s
-			 */
-			Forms: string
-			/**
-			 * B​u​i​l​d
-			 */
-			Build: string
 		}
 	}
 	Breadcrumbs: {
@@ -421,14 +287,6 @@ type RootTranslation = {
 		 * M​e​d​i​a​s
 		 */
 		medias: string
-		/**
-		 * F​o​r​m​s
-		 */
-		forms: string
-		/**
-		 * B​u​i​l​d
-		 */
-		builder: string
 		/**
 		 * C​r​e​a​t​e
 		 */
@@ -573,78 +431,6 @@ export type TranslationFunctions = {
 			ConfirmPassword: () => LocalizedString
 		}
 	}
-	Forms: {
-		/**
-		 * Forms
-		 */
-		Title: () => LocalizedString
-		/**
-		 * Manage forms and results.
-		 */
-		Subtitle: () => LocalizedString
-		Filters: {
-			/**
-			 * All
-			 */
-			All: () => LocalizedString
-			/**
-			 * In Use
-			 */
-			InUse: () => LocalizedString
-			/**
-			 * Status
-			 */
-			Status: () => LocalizedString
-			/**
-			 * Disabled
-			 */
-			Disabled: () => LocalizedString
-			/**
-			 * Enabled
-			 */
-			Enabled: () => LocalizedString
-		}
-		Headers: {
-			/**
-			 * ID
-			 */
-			ID: () => LocalizedString
-			/**
-			 * Alias
-			 */
-			Alias: () => LocalizedString
-			/**
-			 * Items
-			 */
-			Items: () => LocalizedString
-			/**
-			 * Used in
-			 */
-			UsedIn: () => LocalizedString
-			/**
-			 * Results
-			 */
-			Results: () => LocalizedString
-			/**
-			 * Status
-			 */
-			Status: () => LocalizedString
-			/**
-			 * Created at
-			 */
-			CreatedAt: () => LocalizedString
-			/**
-			 * Actions
-			 */
-			Actions: () => LocalizedString
-		}
-		Buttons: {
-			/**
-			 * Build
-			 */
-			Build: () => LocalizedString
-		}
-	}
 	Medias: {
 		/**
 		 * Medias
@@ -679,60 +465,6 @@ export type TranslationFunctions = {
 			 * Size
 			 */
 			Size: () => LocalizedString
-		}
-	}
-	Build: {
-		/**
-		 * Build
-		 */
-		Title: () => LocalizedString
-		/**
-		 * Panel to create screens and forms.
-		 */
-		Subtitle: () => LocalizedString
-		Filters: {
-			/**
-			 * All
-			 */
-			All: () => LocalizedString
-			/**
-			 * Mine
-			 */
-			Mine: () => LocalizedString
-		}
-		Headers: {
-			/**
-			 * ID
-			 */
-			ID: () => LocalizedString
-			/**
-			 * Alias
-			 */
-			Alias: () => LocalizedString
-			/**
-			 * Experiments
-			 */
-			Experiments: () => LocalizedString
-			/**
-			 * Used in
-			 */
-			UsedIn: () => LocalizedString
-			/**
-			 * Status
-			 */
-			Status: () => LocalizedString
-			/**
-			 * Created at
-			 */
-			CreatedAt: () => LocalizedString
-			/**
-			 * Participants
-			 */
-			Participants: () => LocalizedString
-			/**
-			 * Actions
-			 */
-			Actions: () => LocalizedString
 		}
 	}
 	Modals: {
@@ -881,14 +613,6 @@ export type TranslationFunctions = {
 			 * Medias
 			 */
 			Medias: () => LocalizedString
-			/**
-			 * Forms
-			 */
-			Forms: () => LocalizedString
-			/**
-			 * Build
-			 */
-			Build: () => LocalizedString
 		}
 	}
 	Breadcrumbs: {
@@ -904,14 +628,6 @@ export type TranslationFunctions = {
 		 * Medias
 		 */
 		medias: () => LocalizedString
-		/**
-		 * Forms
-		 */
-		forms: () => LocalizedString
-		/**
-		 * Build
-		 */
-		builder: () => LocalizedString
 		/**
 		 * Create
 		 */

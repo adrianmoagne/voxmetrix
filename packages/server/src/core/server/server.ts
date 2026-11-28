@@ -3,8 +3,6 @@ import {
 	AuthController,
 	AdminController,
 	MediaController,
-	FormsController,
-	ScreenController,
 	ProjectController,
 	ExperimentController,
 	ResultController,
@@ -44,8 +42,6 @@ export class Server {
 		console.log(`Auth controller: ${auth_controller.router}`);
 		const admin_controller = new AdminController();
 		const media_controller = new MediaController();
-		const forms_controller = new FormsController();
-		const screen_controller = new ScreenController();
 		const project_controller = new ProjectController();
 		const experiment_controller = new ExperimentController();
 		const result_controller = new ResultController();
@@ -53,8 +49,6 @@ export class Server {
 		this.app.use(this.api_prefix, auth_controller.router);
 		this.app.use(this.api_prefix, admin_controller.router);
 		this.app.use(this.api_prefix, media_controller.router);
-		this.app.use(this.api_prefix, forms_controller.router);
-		this.app.use(this.api_prefix, screen_controller.router);
 		this.app.use(this.api_prefix, project_controller.router);
 		this.app.use(this.api_prefix, experiment_controller.router);
 		this.app.use(this.api_prefix, result_controller.router);

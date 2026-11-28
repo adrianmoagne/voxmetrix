@@ -13,10 +13,6 @@ const ProjectDetailModule = lazy(() => import("../pages/Projects/ProjectDetail")
 const ProjectExperimentCreateModule = lazy(() => import("../pages/Projects/ExperimentCreate"));
 const ExperimentModule = lazy(() => import("../pages/Experiment/Experiment"));
 const MediasModule = lazy(() => import("../pages/Medias/Medias"));
-const FormsModule = lazy(() => import("../pages/Forms/Forms"));
-const FormBuilderModule = lazy(() => import("../pages/FormBuilder/FormBuilder"));
-const BuilderModule = lazy(() => import("../pages/Builder/Builder"));
-const ScreenBuilderModule = lazy(() => import("../pages/ScreenBuilder/ScreenBuilder"));
 
 // Unified pages (type-agnostic)
 const ExperimentPreviewModule = lazy(() => import("../pages/ExperimentPreview/ExperimentPreview"));
@@ -147,67 +143,6 @@ const router = createBrowserRouter([
 			</Suspense>
 		),
 	},
-	{
-		path: Pages.Forms,
-		element: (
-			<Suspense fallback={<div>Loading...</div>}>
-				<ProtectedRoute>
-					<Entrypoint>
-						<FormsModule />
-					</Entrypoint>
-				</ProtectedRoute>
-			</Suspense>
-		),
-	},
-	{
-		path: Pages.FormBuilder,
-		element: (
-			<Suspense fallback={<div>Loading...</div>}>
-				<ProtectedRoute>
-					<Entrypoint>
-						<FormBuilderModule />
-					</Entrypoint>
-				</ProtectedRoute>
-			</Suspense>
-		),
-	},
-	{
-		path: Pages.FormBuilderEdit,
-		element: (
-			<Suspense fallback={<div>Loading...</div>}>
-				<ProtectedRoute>
-					<Entrypoint>
-						<FormBuilderModule />
-					</Entrypoint>
-				</ProtectedRoute>
-			</Suspense>
-		),
-	},
-	{
-		path: Pages.Builder,
-		element: (
-			<Suspense fallback={<div>Loading...</div>}>
-				<ProtectedRoute>
-					<Entrypoint>
-						<BuilderModule />
-					</Entrypoint>
-				</ProtectedRoute>
-			</Suspense>
-		),
-	},
-	{
-		path: Pages.ScreenBuilder,
-		element: (
-			<Suspense fallback={<div>Loading...</div>}>
-				<ProtectedRoute>
-					<Entrypoint>
-						<ScreenBuilderModule />
-					</Entrypoint>
-				</ProtectedRoute>
-			</Suspense>
-		),
-	},
-
 	// Unified participant route (public, no auth)
 	{
 		path: Pages.ExperimentParticipant,
@@ -217,8 +152,6 @@ const router = createBrowserRouter([
 			</Suspense>
 		),
 	},
-	// Legacy participant redirects
-	
 ]);
 
 export default router;

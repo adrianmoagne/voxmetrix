@@ -2,8 +2,9 @@ import { Button, Dropdown, Table, Typography, useModal } from "@leux/ui";
 import S from "./Projects.styles";
 import { useNavigate } from "react-router";
 import { type IProject, ModalId, ModalSizes, Pages } from "@/@types";
-import { AlertCircle, Trash2 } from "react-feather";
+import { MoreHorizontal, Trash2 } from "react-feather";
 import { IconButton, Modals } from "@/components";
+import { useConfirm } from "@/hooks";
 import { useDispatch, useSelector } from "react-redux";
 import type { StoreDispatch, StoreState } from "@/store";
 import { projectActions } from "@/store";
@@ -16,6 +17,7 @@ const Projects: React.FC = () => {
 	const { projects } = useSelector((state: StoreState) => state.project);
 	const { createModal } = useModal();
 	const theme = useTheme();
+	const confirm = useConfirm();
 
 	useEffect(() => {
 		dispatch(projectActions.fetchProjects());
@@ -35,7 +37,20 @@ const Projects: React.FC = () => {
 		});
 	};
 
-
+	const handleDelete = async (project: IProject) => {
+		const count = project.experiments?.length ?? 0;
+		const contents =
+			count === 0
+				? ""
+				: ` and its ${count} experiment${count === 1 ? "" : "s"}, including all participant results,`;
+		const confirmed = await confirm({
+			title: "Delete project",
+			message: `"${project.alias}"${contents} will be permanently deleted. This can't be undone.`,
+			confirmLabel: "Delete project",
+			danger: true,
+		});
+		if (confirmed) dispatch(projectActions.deleteProject(project._id));
+	};
 
 	return (
 		<S.Container>
@@ -76,16 +91,17 @@ const Projects: React.FC = () => {
 									<Dropdown.Root
 										variant="outlined"
 										anchor={
-											<IconButton>
-												<AlertCircle size={20} color={theme.main.tertiary} fill={theme.main.tertiaryGhost} />
+											<IconButton title="Project actions">
+												<MoreHorizontal size={20} color={theme.main.tertiary} />
 											</IconButton>
 										}>
 										<Dropdown.Item
 											onClick={() => {
-												dispatch(projectActions.deleteProject(p._id));
+												void handleDelete(p);
 											}}
 										>
 											<Trash2 color={theme.main.danger} size={20} />
+											<span style={{ color: theme.main.danger }}>Delete</span>
 										</Dropdown.Item>
 									</Dropdown.Root>
 								</S.Cell>
@@ -94,6 +110,11 @@ const Projects: React.FC = () => {
 					))}
 				</Table.Body>
 			</Table.Root>
+			{projects.length === 0 && (
+				<Typography variant="body-2" textColor="placeholder" customStyles={{ textAlign: "center" }}>
+					No projects yet. Use Create New to start one.
+				</Typography>
+			)}
 		</S.Container>
 	);
 };

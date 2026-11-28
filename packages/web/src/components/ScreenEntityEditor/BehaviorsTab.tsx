@@ -88,18 +88,19 @@ const BehaviorsTab: React.FC<BehaviorsTabProps> = ({
 								</Typography>
 							</div>
 						</div>
-						<Trash2
-							size={14}
-							color={theme.main.placeholder}
-							style={{ cursor: "pointer", flexShrink: 0 }}
-							onClick={(e) => {
-								e.stopPropagation();
-								if (active) {
+						{active && (
+							<S.DeleteIconButton
+								type="button"
+								title={`Remove ${def.label}`}
+								aria-label={`Remove ${def.label}`}
+								onClick={(e) => {
+									e.stopPropagation();
 									onToggle(def.kind);
-								}
-
-							}}
-						/>
+								}}
+							>
+								<Trash2 size={14} />
+							</S.DeleteIconButton>
+						)}
 						<S.ToggleDot $active={!!active} />
 					</S.ComponentToggle>
 				);

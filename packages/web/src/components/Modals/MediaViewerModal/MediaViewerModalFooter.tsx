@@ -2,7 +2,7 @@ import { useI18nContext } from "@/i18n/i18n-react";
 import { mediaViewerActions, type StoreDispatch, type StoreState } from "@/store";
 import { Box, Typography } from "@leux/ui";
 import React from "react";
-import { ArrowLeft, ArrowRight, Download, Trash2 } from "react-feather";
+import { ArrowLeft, ArrowRight, Download } from "react-feather";
 import { useDispatch, useSelector } from "react-redux";
 import IconButton from "../../IconButton/IconButton";
 import S from "./MediaViewerModal.styles";
@@ -22,10 +22,21 @@ const MediaViewerModalFooter: React.FC = () => {
 		}
 	};
 
-	const onDownload = () => { };
-	const onDelete = () => { };
-
-
+	const onDownload = async () => {
+		if (!selectedMedia) return;
+		try {
+			const response = await fetch(selectedMedia.src);
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const url = URL.createObjectURL(await response.blob());
+			const link = document.createElement("a");
+			link.href = url;
+			link.download = selectedMedia.filename;
+			link.click();
+			URL.revokeObjectURL(url);
+		} catch {
+			window.open(selectedMedia.src, "_blank", "noopener");
+		}
+	};
 
 	return (
 		<S.FooterRow>
@@ -55,19 +66,10 @@ const MediaViewerModalFooter: React.FC = () => {
 				<IconButton
 					colorScheme="primary"
 					icon={<Download size={16} />}
-					onClick={onDownload}
+					onClick={() => void onDownload()}
 					fillIcon
 				>
 					{LL.Buttons.Download()}
-				</IconButton>
-				<IconButton
-					colorScheme="danger"
-					icon={<Trash2 size={16} />}
-					onClick={onDelete}
-					disabled={selectedMedia?.used_by !== undefined}
-					fillIcon
-				>
-					{LL.Buttons.Delete()}
 				</IconButton>
 			</Box>
 		</S.FooterRow>

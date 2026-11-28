@@ -26,30 +26,6 @@ const pt_BR = {
 			ConfirmPassword: "Confirmar senha",
 		},
 	},
-	Forms: {
-		Title: "Formulários",
-		Subtitle: "Gerencie formulários e resultados.",
-		Filters: {
-			All: "Todos",
-			InUse: "Em uso",
-			Status: "Status",
-			Disabled: "Desativado",
-			Enabled: "Ativado",
-		},
-		Headers: {
-			ID: "ID",
-			Alias: "Apelido",
-			Items: "Itens",
-			UsedIn: "Usado em",
-			Results: "Resultados",
-			Status: "Status",
-			CreatedAt: "Criado em",
-			Actions: "Ações",
-		},
-		Buttons: {
-			Build: "Construir",
-		},
-	},
 	Medias: {
 		Title: "Mídias",
 		Subtitle: "Veja todas as suas imagens e arquivos de áudio.",
@@ -60,22 +36,6 @@ const pt_BR = {
 			InUse: "Em uso",
 			Name: "Nome",
 			Size: "Tamanho",
-		},
-	},
-	Build: {
-		Title: "Construção",
-		Subtitle: "Gerencie suas construções de TTS e arquivos de áudio gerados.",
-		Filters: {
-			All: "Todos",
-			Mine: "Meus",
-		},
-		Headers: {
-			ID: "ID",
-			Alias: "Apelido",
-			Participants: "Participantes",
-			Experiments: "Experimentos",
-			UsedIn: "Usado em",
-			Actions: "Ações",
 		},
 	},
 	Modals: {
@@ -117,16 +77,12 @@ const pt_BR = {
 		Nav: {
 			Projects: "Projetos",
 			Medias: "Mídias",
-			Forms: "Formulários",
-			Build: "Construir",
 		},
 	},
 	Breadcrumbs: {
 		admin: "Administrador",
 		projects: "Projetos",
 		medias: "Mídias",
-		forms: "Formulários",
-		builder: "Construtor",
 		create: "Criar",
 		edit: "Editar",
 	},

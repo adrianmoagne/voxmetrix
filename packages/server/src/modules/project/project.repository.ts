@@ -5,6 +5,7 @@ import { BaseRepository } from "@core/base_repository";
 import { HttpException } from "@core/server";
 import { ExperimentModel } from "@modules/experiment/experiment.model";
 import { ResultModel } from "@modules/result/result.model";
+import { GazeCaptureModel } from "@modules/result/gaze-capture.model";
 
 class ProjectRepository extends BaseRepository<TProject> {
 	constructor() {
@@ -25,7 +26,8 @@ class ProjectRepository extends BaseRepository<TProject> {
 				throw new HttpException(403, "UNAUTHORIZED");
 			}
 
-			// Delete all v2 results and experiments associated with the project
+			// Delete all gaze captures, results and experiments associated with the project
+			await GazeCaptureModel.deleteMany({ experiment: { $in: project.experiments } });
 			await ResultModel.deleteMany({ experiment: { $in: project.experiments } });
 			await ExperimentModel.deleteMany({ _id: { $in: project.experiments } });
 

@@ -164,6 +164,24 @@ const ObjectItem = styled.div<{ $selected?: boolean }>`
 	}
 `;
 
+const DeleteIconButton = styled.button`
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	padding: 4px;
+	border: none;
+	border-radius: 4px;
+	background: transparent;
+	color: ${({ theme }) => theme.main.placeholder};
+	cursor: pointer;
+
+	&:hover {
+		background: ${({ theme }) => theme.main.dangerGhost};
+		color: ${({ theme }) => theme.main.danger};
+	}
+`;
+
 const ObjectIcon = styled.div`
 	display: flex;
 	align-items: center;
@@ -743,6 +761,7 @@ const S = {
 	PreviewLabel,
 	PreviewScreenArea,
 	PreviewComplete,
+	DeleteIconButton,
 };
 
 export default S;

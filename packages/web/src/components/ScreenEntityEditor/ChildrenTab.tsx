@@ -73,15 +73,17 @@ const ChildrenTab: React.FC<ChildrenTabProps> = ({
 								<S.PhaseBadge $phase={phase}>{phase}</S.PhaseBadge>
 							</div>
 						</div>
-						<Trash2
-							size={14}
-							color={theme.main.placeholder}
-							style={{ cursor: "pointer", flexShrink: 0 }}
+						<S.DeleteIconButton
+							type="button"
+							title={`Delete ${child.name}`}
+							aria-label={`Delete ${child.name}`}
 							onClick={(e) => {
 								e.stopPropagation();
 								onDelete(child.uid);
 							}}
-						/>
+						>
+							<Trash2 size={14} />
+						</S.DeleteIconButton>
 					</S.ObjectItem>
 				);
 			})}
