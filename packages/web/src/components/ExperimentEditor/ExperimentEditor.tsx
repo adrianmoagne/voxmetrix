@@ -175,7 +175,7 @@ const ExperimentEditor: React.FC<ExperimentEditorProps> = ({
 		} catch {
 			showToast({
 				tone: "error",
-				message: "Couldn't save the experiment. Check your connection and try again.",
+				message: "Couldn't save. Check your connection and try again.",
 			});
 		} finally {
 			savingRef.current = false;
@@ -211,7 +211,7 @@ const ExperimentEditor: React.FC<ExperimentEditorProps> = ({
 		leavePromptOpenRef.current = true;
 		void confirm({
 			title: "Leave without saving?",
-			message: "This experiment has unsaved changes. If you leave now, they will be lost.",
+			message: "Your unsaved changes will be lost.",
 			confirmLabel: "Leave without saving",
 			cancelLabel: "Keep editing",
 			danger: true,

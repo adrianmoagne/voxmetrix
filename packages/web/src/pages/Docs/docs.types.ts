@@ -1,0 +1,51 @@
+export type DocCalloutTone = "info" | "tip" | "warning";
+
+export interface DocPropRow {
+	name: string;
+	uiLabel: string;
+	type: string;
+	defaultValue?: string;
+	bindable?: boolean;
+	description: string;
+}
+
+export interface DocCallout {
+	tone: DocCalloutTone;
+	title: string;
+	body: string;
+}
+
+export interface DocScreenshot {
+	src: string;
+	alt: string;
+	caption: string;
+}
+
+export interface DocSection {
+	id: string;
+	title: string;
+	paragraphs?: string[];
+	bullets?: string[];
+	callout?: DocCallout;
+	screenshot?: DocScreenshot;
+	propsTable?: DocPropRow[];
+	keyValueTable?: {
+		headers: [string, string];
+		rows: [string, string][];
+	};
+}
+
+export interface DocPage {
+	categoryId: string;
+	slug: string;
+	title: string;
+	badge?: string;
+	summary: string;
+	keywords: string[];
+	sections: DocSection[];
+}
+
+export interface DocCategory {
+	id: string;
+	label: string;
+}

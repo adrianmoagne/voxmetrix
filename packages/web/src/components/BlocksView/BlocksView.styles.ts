@@ -154,6 +154,20 @@ const SmallLabel = styled.span`
 	color: ${({ theme }) => theme.main.primary};
 `;
 
+const RunsLabel = styled.span`
+	flex-shrink: 0;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-family: "DM Sans", sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+	color: ${({ theme }) => theme.main.textTwo};
+	background: ${({ theme }) => theme.main.backgroundOne};
+	border: 1px solid ${({ theme }) => theme.main.border};
+	cursor: help;
+`;
+
 const AddStepButton = styled.button`
 	width: 100%;
 	padding: 10px;
@@ -187,7 +201,7 @@ const AddBlockButton = styled(AddStepButton)`
 `;
 
 export default {
-	Content, BlockCard, BlockHeader, DragHandle, NameInput, IconButton,
+	Content, BlockCard, BlockHeader, DragHandle, NameInput, IconButton, RunsLabel,
 	CollapseContent, StepsContainer, StepRow, IconWrapper, StepName, TypeBadge,
 	StepSpacer, SmallLabel, AddStepButton, AddBlockButton,
 };

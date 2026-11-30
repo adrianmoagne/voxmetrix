@@ -52,7 +52,7 @@ const ProjectDetail: React.FC = () => {
 	const handleDelete = async (experiment: IExperiment) => {
 		const confirmed = await confirm({
 			title: "Delete experiment",
-			message: `"${experiment.alias}" will be permanently deleted, together with all its participant results and gaze recordings. This can't be undone. Export it first if you may need it again.`,
+			message: `Delete "${experiment.alias}" and all its results? This can't be undone.`,
 			confirmLabel: "Delete experiment",
 			danger: true,
 		});

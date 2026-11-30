@@ -171,7 +171,7 @@ const ScreenEntityEditor: React.FC<ScreenEntityEditorProps> = ({
 			const child = editorState.children.find((c) => c.uid === uid);
 			const confirmed = await confirm({
 				title: "Delete entity",
-				message: `Delete "${child?.name ?? "this entity"}" from the screen?`,
+				message: `Delete "${child?.name ?? "this entity"}"?`,
 				confirmLabel: "Delete entity",
 				danger: true,
 			});
@@ -204,7 +204,7 @@ const ScreenEntityEditor: React.FC<ScreenEntityEditorProps> = ({
 			if (existing) {
 				const confirmed = await confirm({
 					title: "Remove behavior",
-					message: `Remove "${existing.name}" from this screen? Its settings will be lost.`,
+					message: `Remove "${existing.name}"?`,
 					confirmLabel: "Remove",
 					danger: true,
 				});

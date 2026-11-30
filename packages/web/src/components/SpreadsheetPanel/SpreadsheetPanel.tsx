@@ -60,7 +60,7 @@ const SpreadsheetPanel: React.FC = () => {
 			if (filled > 0) {
 				const confirmed = await confirm({
 					title: "Delete column",
-					message: `Delete the column "${key}"? Its values in ${filled} row${filled === 1 ? "" : "s"} will be lost, and entities bound to it will show nothing.`,
+					message: `Delete column "${key}" and its values?`,
 					confirmLabel: "Delete column",
 					danger: true,
 				});
@@ -78,7 +78,7 @@ const SpreadsheetPanel: React.FC = () => {
 			if (hasValues) {
 				const confirmed = await confirm({
 					title: "Delete row",
-					message: `Delete trial row ${rowNumber} and its values?`,
+					message: `Delete row ${rowNumber}?`,
 					confirmLabel: "Delete row",
 					danger: true,
 				});
@@ -149,7 +149,7 @@ const SpreadsheetPanel: React.FC = () => {
 					</S.ShuffleSelect>
 					<S.ShuffleHint>
 						{shuffleEnabled
-							? "Rows shuffle inside the same group. Mark calibration/setup rows as fixed so they stay in place."
+							? "Rows shuffle only with rows of the same block and group. Mark a row as fixed to keep it in place."
 							: "Turn on to randomize row order at runtime."}
 					</S.ShuffleHint>
 				</S.ShuffleControls>

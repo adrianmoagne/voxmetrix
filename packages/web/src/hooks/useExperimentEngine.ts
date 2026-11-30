@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useMemo } from "react";
 import type {
+	BlockEntity,
 	ExperimentDefinition,
 	ScreenEntity,
 	StepEntity,
@@ -67,11 +68,12 @@ function shuffleRows(
 	const result = [...rows];
 	const groups = new Map<string, number[]>();
 
-	// Collect indices per shuffleGroup, skipping fixed rows
+	// Collect indices per block and shuffleGroup, skipping fixed rows. Keying by block keeps
+	// a setup block's row (instructions, calibration) from swapping places with trial rows.
 	for (let i = 0; i < result.length; i++) {
 		const row = result[i];
 		if (row.fixed) continue;
-		const group = row.shuffleGroup ?? "__default__";
+		const group = `${row.blockUid}\u0000${row.shuffleGroup ?? "__default__"}`;
 		if (!groups.has(group)) groups.set(group, []);
 		groups.get(group)!.push(i);
 	}
@@ -112,6 +114,11 @@ function filterRowsByCondition(
 	});
 }
 
+/** Stand-in row for a block that has no spreadsheet rows, so it still runs once. */
+export function rowlessBlockRow(block: BlockEntity): SpreadsheetRow {
+	return { uid: `${block.uid}:once`, blockUid: block.uid, values: {} };
+}
+
 export interface BuildExecutionQueueOptions {
 	participantCondition?: string;
 	/** Source of every random choice; a seeded one makes the queue reproducible. */
@@ -133,11 +140,15 @@ export function buildExecutionQueue(
 	const rows = shuffleRows(filteredRows, definition.spreadsheet.shuffleMode, random);
 	const queue: ExecutionStep[] = [];
 
-	let index = 0;
-	for (const row of rows) {
-		const block = blockMap.get(row.blockUid);
-		if (!block) continue;
+	// Blocks without any spreadsheet row (e.g. instructions or calibration) run once, placed
+	// before the first row of any later block. Experiments where every block has rows are unchanged.
+	const blockPosition = new Map(definition.blocks.map((block, position) => [block.uid, position]));
+	const blocksWithRows = new Set(definition.spreadsheet.rows.map((row) => row.blockUid));
+	const rowlessBlocks = definition.blocks.filter((block) => !blocksWithRows.has(block.uid));
+	let nextRowless = 0;
 
+	let index = 0;
+	const pushBlock = (block: BlockEntity, row: SpreadsheetRow) => {
 		for (const step of block.steps) {
 			// Legacy editor steps — camera setup runs automatically before the experiment.
 			if ((step.kind as string) === "CameraInitStep") continue;
@@ -166,7 +177,26 @@ export function buildExecutionQueue(
 
 			queue.push({ index, planIndex: index++, step, row });
 		}
+	};
+
+	const pushRowlessBlocksBefore = (position: number) => {
+		while (
+			nextRowless < rowlessBlocks.length &&
+			blockPosition.get(rowlessBlocks[nextRowless].uid)! < position
+		) {
+			const block = rowlessBlocks[nextRowless];
+			pushBlock(block, rowlessBlockRow(block));
+			nextRowless += 1;
+		}
+	};
+
+	for (const row of rows) {
+		const block = blockMap.get(row.blockUid);
+		if (!block) continue;
+		pushRowlessBlocksBefore(blockPosition.get(block.uid)!);
+		pushBlock(block, row);
 	}
+	pushRowlessBlocksBefore(Infinity);
 
 	return queue;
 }

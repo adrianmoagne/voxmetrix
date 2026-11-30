@@ -14,7 +14,7 @@ type Props = {
 
 const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 	const dispatch = useDispatch<StoreDispatch>();
-	const { blocks } = useSelector((s: StoreState) => s.blockEditor);
+	const { blocks, spreadsheet } = useSelector((s: StoreState) => s.blockEditor);
 	const [collapsedBlocks, setCollapsedBlocks] = useState<Set<string>>(new Set());
 	const confirm = useConfirm();
 
@@ -35,7 +35,7 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 	const handleDeleteStep = async (blockUid: string, step: StepEntity) => {
 		const confirmed = await confirm({
 			title: "Delete step",
-			message: `Delete the step "${step.name}"? It is only removed for good once you save the experiment.`,
+			message: `Delete "${step.name}"?`,
 			confirmLabel: "Delete step",
 			danger: true,
 		});
@@ -48,7 +48,10 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 		const count = block.steps.length;
 		const confirmed = await confirm({
 			title: "Delete block",
-			message: `Delete the block "${block.name}" and its ${count} step${count === 1 ? "" : "s"}? It is only removed for good once you save the experiment.`,
+			message:
+				count === 0
+					? `Delete "${block.name}"?`
+					: `Delete "${block.name}" and its ${count} step${count === 1 ? "" : "s"}?`,
 			confirmLabel: "Delete block",
 			danger: true,
 		});
@@ -59,6 +62,7 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 		<S.Content>
 			{blocks.map((block) => {
 				const isCollapsed = collapsedBlocks.has(block.uid);
+				const rowCount = spreadsheet.rows.filter((row) => row.blockUid === block.uid).length;
 				return (
 					<S.BlockCard key={block.uid}>
 						<S.BlockHeader>
@@ -77,6 +81,17 @@ const BlocksView: React.FC<Props> = ({ onEditStep }) => {
 								}
 								placeholder="Block Name"
 							/>
+							<S.RunsLabel
+								title={
+									rowCount === 0
+										? "This block has no rows in the Data tab, so its steps run once."
+										: "The steps of this block run once for each of its rows in the Data tab."
+								}
+							>
+								{rowCount === 0
+									? "Runs once"
+									: `Runs for ${rowCount} row${rowCount === 1 ? "" : "s"}`}
+							</S.RunsLabel>
 							{blocks.length > 1 && (
 								<S.IconButton
 									className="hover-action danger"

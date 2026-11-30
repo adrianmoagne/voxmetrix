@@ -39,13 +39,12 @@ const Projects: React.FC = () => {
 
 	const handleDelete = async (project: IProject) => {
 		const count = project.experiments?.length ?? 0;
-		const contents =
-			count === 0
-				? ""
-				: ` and its ${count} experiment${count === 1 ? "" : "s"}, including all participant results,`;
 		const confirmed = await confirm({
 			title: "Delete project",
-			message: `"${project.alias}"${contents} will be permanently deleted. This can't be undone.`,
+			message:
+				count === 0
+					? `Delete "${project.alias}"? This can't be undone.`
+					: `Delete "${project.alias}" and its ${count} experiment${count === 1 ? "" : "s"}? This can't be undone.`,
 			confirmLabel: "Delete project",
 			danger: true,
 		});
