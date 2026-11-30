@@ -1,7 +1,7 @@
 import { Pages, type SidebarNavItem } from "@/@types";
 import { useI18nContext } from "@/i18n/i18n-react";
 import { Typography } from "@leux/ui";
-import { Folder, Image } from "react-feather";
+import { BookOpen, Folder, Image } from "react-feather";
 import { useLocation, useNavigate } from "react-router";
 import S from "./SidebarNav.styles";
 import { useSelector } from "react-redux";
@@ -48,6 +48,14 @@ const SidebarNav: React.FC = () => {
 					{!isCollapsed && <Typography variant="button">{LL.Sidebar.Nav[item.label]()}</Typography>}
 				</S.MenuItem>
 			))}
+			<S.MenuItem
+				isActive={pathname.startsWith(Pages.Docs)}
+				onClick={() => window.open(Pages.Docs, "_blank", "noopener,noreferrer")}
+				isCollapsed={isCollapsed}
+			>
+				<BookOpen strokeWidth={1.5} className="icon" />
+				{!isCollapsed && <Typography variant="button">Docs</Typography>}
+			</S.MenuItem>
 		</S.Menu>
 	);
 };

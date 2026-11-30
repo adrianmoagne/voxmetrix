@@ -18,6 +18,9 @@ export const Pages = {
 	// Unified routes (type-agnostic)
 	ExperimentPreview: "/admin/experiment-preview/:id",
 	ExperimentParticipant: "/experiment/run/:id",
+	// Public documentation
+	Docs: "/docs",
+	DocsPage: "/docs/:category/:slug",
 	// Entity engine preview
 	ExperimentEnginePreview: "/admin/experiment-engine-preview",
 	ScreenEntityEditorPreview: "/admin/screen-entity-editor-preview",

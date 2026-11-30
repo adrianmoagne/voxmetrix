@@ -13,6 +13,7 @@ const ProjectDetailModule = lazy(() => import("../pages/Projects/ProjectDetail")
 const ProjectExperimentCreateModule = lazy(() => import("../pages/Projects/ExperimentCreate"));
 const ExperimentModule = lazy(() => import("../pages/Experiment/Experiment"));
 const MediasModule = lazy(() => import("../pages/Medias/Medias"));
+const DocsModule = lazy(() => import("../pages/Docs/Docs"));
 
 // Unified pages (type-agnostic)
 const ExperimentPreviewModule = lazy(() => import("../pages/ExperimentPreview/ExperimentPreview"));
@@ -149,6 +150,23 @@ const router = createBrowserRouter([
 		element: (
 			<Suspense fallback={<div>Loading...</div>}>
 				<ExperimentParticipantRuntimeModule />
+			</Suspense>
+		),
+	},
+	// Public documentation routes (no auth)
+	{
+		path: Pages.Docs,
+		element: (
+			<Suspense fallback={<div>Loading...</div>}>
+				<DocsModule />
+			</Suspense>
+		),
+	},
+	{
+		path: Pages.DocsPage,
+		element: (
+			<Suspense fallback={<div>Loading...</div>}>
+				<DocsModule />
 			</Suspense>
 		),
 	},
