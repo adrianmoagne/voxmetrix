@@ -39,9 +39,15 @@ const register = async (
 	return res;
 };
 
+const getRegistrationStatus = async (): Promise<AxiosResponse<{ open: boolean }>> => {
+	const res = await api.get(Endpoints.RegistrationStatus);
+	return res as AxiosResponse<{ open: boolean }>;
+};
+
 export const AuthService = {
 	login,
 	logout,
 	getCurrentUser,
 	register,
+	getRegistrationStatus,
 };

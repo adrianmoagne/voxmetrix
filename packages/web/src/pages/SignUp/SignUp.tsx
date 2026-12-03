@@ -3,7 +3,8 @@ import { BorderCard, ButtonSwitch, Logo } from "@/components";
 import { useI18nContext } from "@/i18n/i18n-react";
 import { maskPhoneNumber } from "@/utils";
 import { Box, Button, Input, TextArea, Typography, useTheme } from "@leux/ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { isAxiosError } from "axios";
 import { Eye, EyeOff } from "react-feather";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router";
@@ -17,6 +18,8 @@ const SignUp: React.FC = () => {
 	const [confirmPasswordType, setConfirmPasswordType] = useState<"text" | "password">("password");
 
 	const [step, setStep] = useState<"personal" | "account">("personal");
+	const [registrationOpen, setRegistrationOpen] = useState<boolean | null>(null);
+	const [submitError, setSubmitError] = useState<string | null>(null);
 
 	const { pathname } = useLocation();
 	const navigate = useNavigate();
@@ -105,14 +108,33 @@ const SignUp: React.FC = () => {
 		},
 	};
 
+	useEffect(() => {
+		AuthService.getRegistrationStatus()
+			.then((res) => setRegistrationOpen(res.data.open))
+			.catch(() => setRegistrationOpen(true));
+	}, []);
+
 	const goTo = (key: string) => {
 		navigate(key);
+	};
+
+	const signUpErrorMessage = (err: unknown): string => {
+		if (!isAxiosError(err) || !err.response) return LL.SystemErrors.ServerUnreachable();
+		const { status, data } = err.response;
+		if (status === 403) return LL.SystemErrors.RegistrationClosed();
+		if (status === 409) {
+			return String(data?.message ?? "").startsWith("Email")
+				? LL.SystemErrors.EmailAlreadyExists()
+				: LL.SystemErrors.UsernameAlreadyExists();
+		}
+		return LL.SystemErrors.SignUpFailed();
 	};
 
 	const submit = async () => {
 		const personalValues = personalForm.getValues();
 		const accountValues = accountForm.getValues();
 
+		setSubmitError(null);
 		try {
 			await AuthService.register(
 				accountValues.email,
@@ -123,9 +145,10 @@ const SignUp: React.FC = () => {
 				personalValues.phone,
 				personalValues.description
 			);
-			navigate(Pages.Login);
+			navigate(Pages.Login, { state: { accountCreated: true } });
 		} catch (err) {
-			console.log(err);
+			if (isAxiosError(err) && err.response?.status === 403) setRegistrationOpen(false);
+			setSubmitError(signUpErrorMessage(err));
 		}
 	};
 
@@ -134,6 +157,24 @@ const SignUp: React.FC = () => {
 			<BorderCard width={420} gap={18} alignItems="center">
 				<Logo />
 
+				{registrationOpen === false ? (
+					<>
+						<Typography variant="subtitle-2" textColor="textOne">
+							{LL.SignUp.ClosedTitle()}
+						</Typography>
+						<Typography variant="body-2" textColor="textTwo" customStyles={{ textAlign: "center" }}>
+							{LL.SignUp.ClosedText()}
+						</Typography>
+						<Button
+							customStyles={{ alignSelf: "stretch" }}
+							colorScheme="primary"
+							onClick={() => navigate(Pages.Login)}
+						>
+							{LL.SignUp.GoToLogin()}
+						</Button>
+					</>
+				) : (
+				<>
 				<Typography variant="subtitle-2" textColor="textOne">
 					{step === "personal" ? LL.SignUp.PersonalTitle() : LL.SignUp.AccountTitle()}
 				</Typography>
@@ -284,6 +325,14 @@ const SignUp: React.FC = () => {
 						</>
 					)}
 
+					{submitError && (
+						<div role="alert">
+							<Typography variant="overline" textColor="danger">
+								{submitError}
+							</Typography>
+						</div>
+					)}
+
 					<Box flex flexDirection="row" width="100%" flexGap={12}>
 						{step === "account" && (
 							<>
@@ -316,7 +365,7 @@ const SignUp: React.FC = () => {
 								customStyles={{
 									width: "100%",
 								}}
-								type="submit"
+								type="button"
 								colorScheme="primary"
 								onClick={() => setStep("account")}
 								state={{
@@ -328,6 +377,8 @@ const SignUp: React.FC = () => {
 						)}
 					</Box>
 				</S.Form>
+				</>
+				)}
 			</BorderCard>
 			<ButtonSwitch
 				activeKey={pathname}

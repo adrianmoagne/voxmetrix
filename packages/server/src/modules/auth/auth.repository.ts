@@ -72,6 +72,15 @@ class AuthRepository {
 		}
 	}
 
+	/** Public, so the sign-up page can say up front that registration is closed. */
+	async registrationStatus(_req: Request, res: Response) {
+		try {
+			res.status(200).json({ open: await isRegistrationOpen() });
+		} catch (error) {
+			throw_error(res, error);
+		}
+	}
+
 	async Register(req: Request, res: Response) {
 		try {
 			const {

@@ -5,6 +5,7 @@ export const Endpoints = {
 	Login: "/api/auth/login",
 	Logout: "/api/auth/logout",
 	Register: "/api/auth/register",
+	RegistrationStatus: "/api/auth/registration",
 
 	// Media
 	Media: "/api/media",

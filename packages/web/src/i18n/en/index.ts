@@ -12,9 +12,16 @@ const en = {
 			Email: "Email",
 			Password: "Password",
 		},
+		InvalidCredentials: "Email or password is incorrect.",
+		Failed: "Couldn't log in. Try again.",
+		AccountCreated: "Account created. You can log in now.",
 	},
 	SignUp: {
 		AccountTitle: "Let's create your credentials.",
+		ClosedTitle: "Sign-up is closed",
+		ClosedText:
+			"New accounts are created by the researcher who runs this VoxMetrix server. Ask them for your login details.",
+		GoToLogin: "Go to login",
 		PersonalTitle: "Welcome, tell us who you are.",
 		Placeholders: {
 			Name: "Name",
@@ -103,6 +110,9 @@ const en = {
 		RequiredField: "The field {name} is required.",
 		EmailAlreadyExists: "This email is already registered.",
 		UsernameAlreadyExists: "This username is already taken.",
+		RegistrationClosed: "Sign-up is closed on this server.",
+		SignUpFailed: "Couldn't create the account. Try again.",
+		ServerUnreachable: "Couldn't reach the server. Check your connection and try again.",
 	},
 	Links: {
 		SignUp: "Sign Up",

@@ -3,6 +3,7 @@ export enum Endpoints {
 	Me = "/auth/me",
 	Login = "/auth/login",
 	Register = "/auth/register",
+	RegistrationStatus = "/auth/registration",
 	Logout = "/auth/logout",
 
 	// Admin User

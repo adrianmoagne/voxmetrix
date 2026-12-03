@@ -14,6 +14,9 @@ export class AuthController extends BaseController {
 		this.router.post(Endpoints.Register, (req, res) => {
 			AuthRepository.Register(req, res);
 		});
+		this.router.get(Endpoints.RegistrationStatus, (req, res) => {
+			AuthRepository.registrationStatus(req, res);
+		});
 		this.router.get(Endpoints.Me, authenticateToken, AuthRepository.me);
 		this.router.post(
 			Endpoints.Logout,

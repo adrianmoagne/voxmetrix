@@ -57,6 +57,16 @@ describe("Auth & Admin routes", () => {
 			expect(res.statusCode).toBe(409);
 		});
 
+		it("reports whether registration is open", async () => {
+			const open = await st(server.app).get(`/api${Endpoints.RegistrationStatus}`);
+			expect(open.statusCode).toBe(200);
+			expect(open.body).toEqual({ open: true });
+
+			delete process.env.ALLOW_REGISTRATION;
+			const closed = await st(server.app).get(`/api${Endpoints.RegistrationStatus}`);
+			expect(closed.body).toEqual({ open: false });
+		});
+
 		it("is closed once an account exists", async () => {
 			delete process.env.ALLOW_REGISTRATION;
 			const res = await st(server.app).post(`/api${Endpoints.Register}`).send({

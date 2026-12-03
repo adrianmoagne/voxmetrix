@@ -43,12 +43,36 @@ type RootTranslation = {
 			 */
 			Password: string
 		}
+		/**
+		 * E​m​a​i​l​ ​o​r​ ​p​a​s​s​w​o​r​d​ ​i​s​ ​i​n​c​o​r​r​e​c​t​.
+		 */
+		InvalidCredentials: string
+		/**
+		 * C​o​u​l​d​n​'​t​ ​l​o​g​ ​i​n​.​ ​T​r​y​ ​a​g​a​i​n​.
+		 */
+		Failed: string
+		/**
+		 * A​c​c​o​u​n​t​ ​c​r​e​a​t​e​d​.​ ​Y​o​u​ ​c​a​n​ ​l​o​g​ ​i​n​ ​n​o​w​.
+		 */
+		AccountCreated: string
 	}
 	SignUp: {
 		/**
 		 * L​e​t​'​s​ ​c​r​e​a​t​e​ ​y​o​u​r​ ​c​r​e​d​e​n​t​i​a​l​s​.
 		 */
 		AccountTitle: string
+		/**
+		 * S​i​g​n​-​u​p​ ​i​s​ ​c​l​o​s​e​d
+		 */
+		ClosedTitle: string
+		/**
+		 * N​e​w​ ​a​c​c​o​u​n​t​s​ ​a​r​e​ ​c​r​e​a​t​e​d​ ​b​y​ ​t​h​e​ ​r​e​s​e​a​r​c​h​e​r​ ​w​h​o​ ​r​u​n​s​ ​t​h​i​s​ ​V​o​x​M​e​t​r​i​x​ ​s​e​r​v​e​r​.​ ​A​s​k​ ​t​h​e​m​ ​f​o​r​ ​y​o​u​r​ ​l​o​g​i​n​ ​d​e​t​a​i​l​s​.
+		 */
+		ClosedText: string
+		/**
+		 * G​o​ ​t​o​ ​l​o​g​i​n
+		 */
+		GoToLogin: string
 		/**
 		 * W​e​l​c​o​m​e​,​ ​t​e​l​l​ ​u​s​ ​w​h​o​ ​y​o​u​ ​a​r​e​.
 		 */
@@ -323,6 +347,18 @@ type RootTranslation = {
 		 * T​h​i​s​ ​u​s​e​r​n​a​m​e​ ​i​s​ ​a​l​r​e​a​d​y​ ​t​a​k​e​n​.
 		 */
 		UsernameAlreadyExists: string
+		/**
+		 * S​i​g​n​-​u​p​ ​i​s​ ​c​l​o​s​e​d​ ​o​n​ ​t​h​i​s​ ​s​e​r​v​e​r​.
+		 */
+		RegistrationClosed: string
+		/**
+		 * C​o​u​l​d​n​'​t​ ​c​r​e​a​t​e​ ​t​h​e​ ​a​c​c​o​u​n​t​.​ ​T​r​y​ ​a​g​a​i​n​.
+		 */
+		SignUpFailed: string
+		/**
+		 * C​o​u​l​d​n​'​t​ ​r​e​a​c​h​ ​t​h​e​ ​s​e​r​v​e​r​.​ ​C​h​e​c​k​ ​y​o​u​r​ ​c​o​n​n​e​c​t​i​o​n​ ​a​n​d​ ​t​r​y​ ​a​g​a​i​n​.
+		 */
+		ServerUnreachable: string
 	}
 	Links: {
 		/**
@@ -386,12 +422,36 @@ export type TranslationFunctions = {
 			 */
 			Password: () => LocalizedString
 		}
+		/**
+		 * Email or password is incorrect.
+		 */
+		InvalidCredentials: () => LocalizedString
+		/**
+		 * Couldn't log in. Try again.
+		 */
+		Failed: () => LocalizedString
+		/**
+		 * Account created. You can log in now.
+		 */
+		AccountCreated: () => LocalizedString
 	}
 	SignUp: {
 		/**
 		 * Let's create your credentials.
 		 */
 		AccountTitle: () => LocalizedString
+		/**
+		 * Sign-up is closed
+		 */
+		ClosedTitle: () => LocalizedString
+		/**
+		 * New accounts are created by the researcher who runs this VoxMetrix server. Ask them for your login details.
+		 */
+		ClosedText: () => LocalizedString
+		/**
+		 * Go to login
+		 */
+		GoToLogin: () => LocalizedString
 		/**
 		 * Welcome, tell us who you are.
 		 */
@@ -662,6 +722,18 @@ export type TranslationFunctions = {
 		 * This username is already taken.
 		 */
 		UsernameAlreadyExists: () => LocalizedString
+		/**
+		 * Sign-up is closed on this server.
+		 */
+		RegistrationClosed: () => LocalizedString
+		/**
+		 * Couldn't create the account. Try again.
+		 */
+		SignUpFailed: () => LocalizedString
+		/**
+		 * Couldn't reach the server. Check your connection and try again.
+		 */
+		ServerUnreachable: () => LocalizedString
 	}
 	Links: {
 		/**
