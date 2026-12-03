@@ -130,6 +130,38 @@ const ChildProps: React.FC<{
 				<>
 					<BoundField label="Image Source" value={entity.props.imageSrc} onChange={(v) => onChange(uid, "imageSrc", v)} placeholder="URL or binding" />
 					<BoundField label="Alt Text" value={entity.props.alt ?? ""} onChange={(v) => onChange(uid, "alt", v)} placeholder="Optional alt text" />
+					<div>
+						<S.PropertyLabel>Size (% of cell)</S.PropertyLabel>
+						<div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+							<input
+								type="range"
+								min={5}
+								max={100}
+								step={5}
+								value={entity.props.size ?? 100}
+								onChange={(e) => onChange(uid, "size", Number(e.target.value))}
+								aria-label="Image size, percent of its cell"
+								style={{ flex: 1 }}
+							/>
+							<S.FieldInput
+								type="number"
+								min={1}
+								max={100}
+								value={entity.props.size ?? ""}
+								placeholder="Auto"
+								onChange={(e) => {
+									const raw = e.target.value;
+									onChange(uid, "size", raw === "" ? undefined : Math.min(100, Math.max(1, Number(raw) || 1)));
+								}}
+								style={{ width: 64 }}
+							/>
+						</div>
+						<S.FieldHint>
+							{entity.props.size === undefined
+								? "Auto: the image fills its whole cell (100%). Move the slider to make it smaller."
+								: "Share of the image's grid cell, so it scales with the screen. Clear the number to go back to Auto (100%)."}
+						</S.FieldHint>
+					</div>
 				</>
 			);
 		case "Text":

@@ -70,6 +70,9 @@ export function buildGridCells(children: ScreenChildEntity[], gridType: GridType
 	return Array.from(cellMap.values());
 }
 
+/** A cell holding an image becomes a size container, so the image can use cqw/cqh units. */
+const hasImage = (cell: GridCell): boolean => cell.children.some((child) => child.kind === "Image");
+
 /** Per-entity horizontal alignment and extra space; undefined when neither is set. */
 const getChildWrapperStyle = (placement: Placement): React.CSSProperties | undefined => {
 	const spaceBefore = placement.spaceBefore ?? 0;
@@ -115,6 +118,7 @@ const GridLayout: React.FC<GridLayoutProps> = ({ gridType, cells, renderChild })
 						minHeight: 0,
 						width: "100%",
 						height: "100%",
+						...(hasImage(cell) ? { containerType: "size" as const } : null),
 					}}
 				>
 					{cell.children.map((child) => (

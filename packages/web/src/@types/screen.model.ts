@@ -68,6 +68,8 @@ export type ScreenChildEntity =
 			{
 				imageSrc: Bound<string>;
 				alt?: Bound<string>;
+				/** Share of its grid cell (1-100) the image fills; unset = 100. */
+				size?: number;
 			}
 	  > & {
 			placement: Placement;

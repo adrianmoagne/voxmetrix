@@ -13,6 +13,9 @@ interface ChildEntityRendererProps {
 	row?: SpreadsheetRow;
 }
 
+/** An image with no size set fills its whole cell. */
+const DEFAULT_IMAGE_SIZE = 100;
+
 const ChildEntityRenderer: React.FC<ChildEntityRendererProps> = ({ entity, row }) => {
 	switch (entity.kind) {
 		case "AudioPlayer":
@@ -33,6 +36,7 @@ const ChildEntityRenderer: React.FC<ChildEntityRendererProps> = ({ entity, row }
 					imageSrc={resolveBound(entity.props.imageSrc, row)}
 					alt={entity.props.alt ? resolveBound(entity.props.alt, row) : undefined}
 					trackingTargetId={entity.trackingTarget?.id}
+					size={entity.props.size ?? DEFAULT_IMAGE_SIZE}
 				/>
 			);
 
