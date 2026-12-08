@@ -28,6 +28,44 @@ const buildDocPath = (categoryId: string, slug: string): string =>
 const categoryLabelOf = (categoryId: string): string =>
 	DOC_CATEGORIES.find((cat) => cat.id === categoryId)?.label ?? categoryId;
 
+const SCROLL_SPY_OFFSET = 96;
+
+/** Renders `code`, **bold**, and `[label](href)` spans inside a content string. */
+const renderInline = (text: string, onNavigate?: (href: string) => void): React.ReactNode =>
+	text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+		const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+		if (link) {
+			const [, label, href] = link;
+			const isFile = /\.[a-z0-9]+$/i.test(href);
+			const isInternalDoc = !isFile && href.startsWith(`${Pages.Docs}/`);
+			return (
+				<S.InlineLink
+					key={index}
+					href={href}
+					download={isFile || undefined}
+					onClick={
+						isInternalDoc && onNavigate
+							? (event) => {
+									if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+									event.preventDefault();
+									onNavigate(href);
+								}
+							: undefined
+					}
+				>
+					{label}
+				</S.InlineLink>
+			);
+		}
+		if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+			return <S.InlineCode key={index}>{part.slice(1, -1)}</S.InlineCode>;
+		}
+		if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+			return <strong key={index}>{part.slice(2, -2)}</strong>;
+		}
+		return part;
+	});
+
 const matchesQuery = (page: DocPage, query: string): boolean => {
 	const q = query.trim().toLowerCase();
 	if (!q) return false;
@@ -39,6 +77,11 @@ const matchesQuery = (page: DocPage, query: string): boolean => {
 		...page.sections.flatMap((section) => [
 			section.title,
 			...(section.paragraphs ?? []),
+			...(section.bullets ?? []),
+			...(section.steps ?? []),
+			section.callout?.title ?? "",
+			section.callout?.body ?? "",
+			...(section.keyValueTable?.rows ?? []).flat(),
 			...(section.propsTable ?? []).flatMap((row) => [row.name, row.uiLabel, row.description]),
 		]),
 	]
@@ -57,6 +100,7 @@ const Docs: React.FC = () => {
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+	const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
 
 	const activeIndex = useMemo(() => {
 		const targetCategory = category ?? DEFAULT_DOC_CATEGORY;
@@ -79,6 +123,23 @@ const Docs: React.FC = () => {
 	useEffect(() => {
 		window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
 	}, [activePage.categoryId, activePage.slug]);
+
+	useEffect(() => {
+		const sectionIds = activePage.sections.map((section) => section.id);
+		const updateActiveSection = () => {
+			let current = sectionIds[0] ?? null;
+			for (const id of sectionIds) {
+				const element = document.getElementById(id);
+				if (element && element.getBoundingClientRect().top <= SCROLL_SPY_OFFSET) current = id;
+			}
+			const atBottom =
+				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+			setActiveSectionId(atBottom ? (sectionIds[sectionIds.length - 1] ?? current) : current);
+		};
+		updateActiveSection();
+		window.addEventListener("scroll", updateActiveSection, { passive: true });
+		return () => window.removeEventListener("scroll", updateActiveSection);
+	}, [activePage]);
 
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
@@ -107,7 +168,7 @@ const Docs: React.FC = () => {
 	};
 
 	return (
-		<S.Shell>
+		<S.Shell data-docs-shell>
 			<S.TopNav>
 				<S.MobileMenuButton
 					type="button"
@@ -220,7 +281,7 @@ const Docs: React.FC = () => {
 							{activePage.badge && <S.TitleBadge>{activePage.badge}</S.TitleBadge>}
 						</S.TitleRow>
 
-						<S.Summary>{activePage.summary}</S.Summary>
+						<S.Summary>{renderInline(activePage.summary, navigate)}</S.Summary>
 						<S.Divider />
 
 						{activePage.sections.map((section) => (
@@ -228,13 +289,21 @@ const Docs: React.FC = () => {
 								<S.SectionTitle>{section.title}</S.SectionTitle>
 
 								{section.paragraphs?.map((paragraph, index) => (
-									<S.Paragraph key={index}>{paragraph}</S.Paragraph>
+									<S.Paragraph key={index}>{renderInline(paragraph, navigate)}</S.Paragraph>
 								))}
+
+								{section.steps && (
+									<S.StepList>
+										{section.steps.map((step, index) => (
+											<li key={index}>{renderInline(step, navigate)}</li>
+										))}
+									</S.StepList>
+								)}
 
 								{section.bullets && (
 									<S.BulletList>
 										{section.bullets.map((bullet, index) => (
-											<li key={index}>{bullet}</li>
+											<li key={index}>{renderInline(bullet, navigate)}</li>
 										))}
 									</S.BulletList>
 								)}
@@ -244,10 +313,11 @@ const Docs: React.FC = () => {
 										<S.ScreenshotImg
 											src={section.screenshot.src}
 											alt={section.screenshot.alt}
+											$compact={section.screenshot.compact}
 											onClick={() => setLightboxSrc(section.screenshot!.src)}
 										/>
 										<S.FigCaption>
-											{section.screenshot.caption} (clique na imagem para ampliar)
+											{renderInline(section.screenshot.caption, navigate)} (clique na imagem para ampliar)
 										</S.FigCaption>
 									</S.Figure>
 								)}
@@ -267,7 +337,7 @@ const Docs: React.FC = () => {
 														<td>
 															<S.CodePill>{key}</S.CodePill>
 														</td>
-														<td>{value}</td>
+														<td>{renderInline(value, navigate)}</td>
 													</tr>
 												))}
 											</tbody>
@@ -311,7 +381,7 @@ const Docs: React.FC = () => {
 																{row.bindable ? "Sim" : "Fixo"}
 															</S.BindablePill>
 														</td>
-														<td>{row.description}</td>
+														<td>{renderInline(row.description, navigate)}</td>
 													</tr>
 												))}
 											</tbody>
@@ -324,7 +394,7 @@ const Docs: React.FC = () => {
 										<S.CalloutTitle $tone={section.callout.tone}>
 											{section.callout.title}
 										</S.CalloutTitle>
-										<S.CalloutBody>{section.callout.body}</S.CalloutBody>
+										<S.CalloutBody>{renderInline(section.callout.body, navigate)}</S.CalloutBody>
 									</S.Callout>
 								)}
 							</S.Section>
@@ -362,7 +432,11 @@ const Docs: React.FC = () => {
 					<S.TocTitle>Nesta página</S.TocTitle>
 					<S.TocList>
 						{activePage.sections.map((section) => (
-							<S.TocLink key={section.id} href={`#${section.id}`}>
+							<S.TocLink
+								key={section.id}
+								href={`#${section.id}`}
+								$active={section.id === activeSectionId}
+							>
 								{section.title}
 							</S.TocLink>
 						))}

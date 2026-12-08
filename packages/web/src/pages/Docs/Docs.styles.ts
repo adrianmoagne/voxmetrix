@@ -1,5 +1,17 @@
+import { injectGlobal } from "@emotion/css";
 import styled from "@emotion/styled";
 import type { DocCalloutTone } from "./docs.types";
+
+/*
+ * #root is a flex row, so the UI provider wrapper shrinks to its content
+ * width. Let it fill the viewport while the docs page is mounted.
+ */
+void injectGlobal`
+	#root > :has([data-docs-shell]) {
+		flex: 1;
+		min-width: 0;
+	}
+`;
 
 const Shell = styled.div`
 	min-height: 100vh;
@@ -193,8 +205,6 @@ const Body = styled.div`
 	flex: 1;
 	display: flex;
 	width: 100%;
-	max-width: 1440px;
-	margin: 0 auto;
 `;
 
 const Sidebar = styled.aside<{ $open: boolean }>`
@@ -290,7 +300,7 @@ const Main = styled.main`
 `;
 
 const Article = styled.article`
-	max-width: 820px;
+	max-width: 920px;
 	margin: 0 auto;
 `;
 
@@ -375,6 +385,44 @@ const BulletList = styled.ul`
 	color: ${({ theme }) => theme.main.textTwo};
 `;
 
+const StepList = styled.ol`
+	margin: 8px 0 16px;
+	padding-left: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 14.5px;
+	line-height: 1.65;
+	color: ${({ theme }) => theme.main.textTwo};
+
+	li::marker {
+		font-weight: 600;
+		color: ${({ theme }) => theme.main.primary};
+	}
+`;
+
+const InlineLink = styled.a`
+	color: ${({ theme }) => theme.main.primary};
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+
+	&:hover {
+		opacity: 0.8;
+	}
+`;
+
+const InlineCode = styled.code`
+	font-family: monospace;
+	font-size: 0.88em;
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: ${({ theme }) => theme.main.backgroundTwo};
+	border: 1px solid ${({ theme }) => theme.main.border};
+	color: ${({ theme }) => theme.main.textOne};
+	overflow-wrap: anywhere;
+`;
+
 const Figure = styled.figure`
 	margin: 18px 0 22px;
 	padding: 10px;
@@ -383,10 +431,12 @@ const Figure = styled.figure`
 	border: 1px solid ${({ theme }) => theme.main.border};
 `;
 
-const ScreenshotImg = styled.img`
-	width: 100%;
+const ScreenshotImg = styled.img<{ $compact?: boolean }>`
+	width: ${({ $compact }) => ($compact ? "auto" : "100%")};
+	max-width: 100%;
 	height: auto;
 	display: block;
+	margin: 0 auto;
 	border-radius: 8px;
 	border: 1px solid ${({ theme }) => theme.main.border};
 	cursor: zoom-in;
@@ -556,7 +606,7 @@ const PageNavTitle = styled.span`
 `;
 
 const TocAside = styled.aside`
-	width: 220px;
+	width: 260px;
 	flex-shrink: 0;
 	position: sticky;
 	top: 60px;
@@ -586,10 +636,11 @@ const TocList = styled.div`
 	padding-left: 12px;
 `;
 
-const TocLink = styled.a`
+const TocLink = styled.a<{ $active: boolean }>`
 	font-size: 12.5px;
 	line-height: 1.45;
-	color: ${({ theme }) => theme.main.textThree};
+	color: ${({ theme, $active }) => ($active ? theme.main.primary : theme.main.textThree)};
+	font-weight: ${({ $active }) => ($active ? 600 : 400)};
 	text-decoration: none;
 
 	&:hover {
@@ -653,6 +704,9 @@ export default {
 	SectionTitle,
 	Paragraph,
 	BulletList,
+	StepList,
+	InlineCode,
+	InlineLink,
 	Figure,
 	ScreenshotImg,
 	FigCaption,

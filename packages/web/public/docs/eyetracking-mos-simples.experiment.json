@@ -1,0 +1,278 @@
+{
+  "$type": "voxmetrix/experiment-definition",
+  "exportedAt": "2026-12-05T23:13:44.254Z",
+  "definition": {
+    "schemaVersion": 2,
+    "uid": "e97add61-9ddc-48eb-b468-76fbe035e46e",
+    "name": "Meu primeiro EyetrackingMOS",
+    "blocks": [
+      {
+        "uid": "65036a07-a842-4a51-9f32-53b7a166eb79",
+        "kind": "Block",
+        "name": "Instruções",
+        "props": {},
+        "steps": [
+          {
+            "uid": "c9fceacb-1023-4d52-ac74-43c817864612",
+            "kind": "Screen",
+            "name": "Boas-vindas",
+            "props": {
+              "grid": {
+                "type": "3x3",
+                "subtype": "equal"
+              }
+            },
+            "children": [
+              {
+                "uid": "741e0592-bcc0-4bd6-a58f-f4f5ba683145",
+                "name": "Text",
+                "placement": {
+                  "area": "heading",
+                  "position": "UC",
+                  "order": 0
+                },
+                "kind": "Text",
+                "props": {
+                  "text": "Bem-vindo(a)!",
+                  "fontSize": 28
+                },
+                "phase": "all"
+              },
+              {
+                "uid": "2d21d7d6-eaa5-4eb6-894b-ff11560b8828",
+                "name": "Text",
+                "placement": {
+                  "area": "content",
+                  "position": "C",
+                  "order": 1
+                },
+                "kind": "Text",
+                "props": {
+                  "text": "Você vai ouvir algumas vozes. Para cada uma, **olhe para a imagem** que combina com a voz: o **humano** ou o **robô**.\n\nAntes de cada áudio aparece uma cruz no centro da tela: olhe para ela.\n\nA seguir, vamos calibrar a câmera.",
+                  "fontSize": 20
+                },
+                "phase": "all"
+              },
+              {
+                "uid": "c5f84d19-30ba-4b01-ac8a-9808edaaf34b",
+                "name": "ContinueButton",
+                "placement": {
+                  "area": "footer",
+                  "position": "BC",
+                  "order": 2
+                },
+                "kind": "ContinueButton",
+                "props": {
+                  "label": "Começar"
+                },
+                "phase": "ready"
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "uid": "eaa1c50c-ef3d-42ab-94dd-15f7fe417230",
+            "kind": "CalibrationStep",
+            "name": "Calibration",
+            "props": {}
+          },
+          {
+            "uid": "1ac5471e-09f8-4994-bd54-3ec2114b8b8b",
+            "kind": "ValidationStep",
+            "name": "Validation",
+            "props": {}
+          }
+        ]
+      },
+      {
+        "uid": "d3a18b9b-b1ea-4267-aa9d-3936124fafb8",
+        "kind": "Block",
+        "name": "Avaliação",
+        "props": {},
+        "steps": [
+          {
+            "uid": "4231eb6c-ba12-43e0-8bb1-d425fe1f2ea8",
+            "kind": "Screen",
+            "name": "Tentativa",
+            "props": {
+              "grid": {
+                "type": "3x3",
+                "subtype": "equal"
+              }
+            },
+            "children": [
+              {
+                "uid": "99e00720-c355-46a6-bd90-81043316ed41",
+                "name": "AudioPlayer",
+                "placement": {
+                  "area": "heading",
+                  "position": "UC",
+                  "order": 0
+                },
+                "kind": "AudioPlayer",
+                "props": {
+                  "audioSrc": {
+                    "kind": "binding",
+                    "column": "audio"
+                  },
+                  "autoplay": true,
+                  "hidden": true
+                },
+                "phase": "stimulus"
+              },
+              {
+                "uid": "3d952dbb-fb75-4f57-b76f-f8ab854d2112",
+                "name": "Image",
+                "placement": {
+                  "area": "content",
+                  "position": "CL",
+                  "order": 1
+                },
+                "kind": "Image",
+                "props": {
+                  "imageSrc": {
+                    "kind": "binding",
+                    "column": "imagem_humano"
+                  }
+                },
+                "phase": "stimulus"
+              },
+              {
+                "uid": "360bed56-c1ec-4623-939c-33cda538706c",
+                "name": "Image",
+                "placement": {
+                  "area": "content",
+                  "position": "CR",
+                  "order": 2
+                },
+                "kind": "Image",
+                "props": {
+                  "imageSrc": {
+                    "kind": "binding",
+                    "column": "imagem_robo"
+                  }
+                },
+                "phase": "stimulus"
+              }
+            ],
+            "behaviors": [
+              {
+                "uid": "fd6fedf7-8089-4b1b-b652-8b21e838659c",
+                "kind": "FixationGate",
+                "name": "Fixation Gate",
+                "props": {
+                  "durationMs": 3000,
+                  "reveal": "all-stimulus"
+                }
+              },
+              {
+                "uid": "d634d02f-bd0e-4c03-9d41-bef120bfe2b3",
+                "kind": "EyeTracking",
+                "name": "Eye Tracking",
+                "props": {
+                  "startOn": "screen-enter",
+                  "stopOn": "audio-end",
+                  "targets": "all-trackable",
+                  "hideCursor": true
+                }
+              },
+              {
+                "uid": "60e1866f-679d-4efe-9750-578fa4905461",
+                "kind": "AdvanceRule",
+                "name": "Advance Rule",
+                "props": {
+                  "when": "audio-ended"
+                }
+              },
+              {
+                "uid": "43e5ddd0-6fad-4b89-bd8c-ad074fe0b22f",
+                "kind": "ShuffleStimuli",
+                "name": "Shuffle Stimuli",
+                "props": {
+                  "entityUids": [
+                    "3d952dbb-fb75-4f57-b76f-f8ab854d2112",
+                    "360bed56-c1ec-4623-939c-33cda538706c"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "spreadsheet": {
+      "columns": [
+        {
+          "key": "audio",
+          "type": "string"
+        },
+        {
+          "key": "imagem_humano",
+          "type": "string"
+        },
+        {
+          "key": "imagem_robo",
+          "type": "string"
+        },
+        {
+          "key": "voz",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        {
+          "uid": "83a1e464-5acc-4abe-96a6-891077341cfb",
+          "blockUid": "65036a07-a842-4a51-9f32-53b7a166eb79",
+          "values": {
+            "audio": "",
+            "imagem_humano": "",
+            "imagem_robo": "",
+            "voz": ""
+          }
+        },
+        {
+          "uid": "1d33d2d2-7ba9-466b-8194-169adda75714",
+          "blockUid": "d3a18b9b-b1ea-4267-aa9d-3936124fafb8",
+          "values": {
+            "audio": "https://res.cloudinary.com/dksemmwll/video/upload/gt_0001_hisqx8.flac",
+            "imagem_humano": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838376/tts/h.png",
+            "imagem_robo": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838377/tts/r.png",
+            "voz": "Natural"
+          }
+        },
+        {
+          "uid": "0787b820-a844-4a6c-8970-6703c9b24f6e",
+          "blockUid": "d3a18b9b-b1ea-4267-aa9d-3936124fafb8",
+          "values": {
+            "audio": "https://res.cloudinary.com/dksemmwll/video/upload/chatterbox_0004_m9xyf1.flac",
+            "imagem_humano": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838376/tts/h.png",
+            "imagem_robo": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838377/tts/r.png",
+            "voz": "Sintética"
+          }
+        },
+        {
+          "uid": "7006d816-f5a3-4cc2-b230-958f9e80b2ca",
+          "blockUid": "d3a18b9b-b1ea-4267-aa9d-3936124fafb8",
+          "values": {
+            "audio": "https://res.cloudinary.com/dksemmwll/video/upload/gt_0004_jewrze.flac",
+            "imagem_humano": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838376/tts/h.png",
+            "imagem_robo": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838377/tts/r.png",
+            "voz": "Natural"
+          }
+        },
+        {
+          "uid": "bca4369e-618e-4c3b-b876-9acb2aa927aa",
+          "blockUid": "d3a18b9b-b1ea-4267-aa9d-3936124fafb8",
+          "values": {
+            "audio": "https://res.cloudinary.com/dksemmwll/video/upload/chatterbox_0001_yljist.flac",
+            "imagem_humano": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838376/tts/h.png",
+            "imagem_robo": "https://res.cloudinary.com/dksemmwll/image/upload/v1773838377/tts/r.png",
+            "voz": "Sintética"
+          }
+        }
+      ],
+      "shuffleMode": "within-group"
+    },
+    "description": "Exemplo da documentação: 4 vozes, humano ou robô."
+  }
+}

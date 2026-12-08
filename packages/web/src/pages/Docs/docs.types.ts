@@ -19,6 +19,8 @@ export interface DocScreenshot {
 	src: string;
 	alt: string;
 	caption: string;
+	/** Show at natural size (centered) instead of stretching to the article width. */
+	compact?: boolean;
 }
 
 export interface DocSection {
@@ -26,6 +28,8 @@ export interface DocSection {
 	title: string;
 	paragraphs?: string[];
 	bullets?: string[];
+	/** Numbered, ordered instructions (rendered as 1., 2., 3.). */
+	steps?: string[];
 	callout?: DocCallout;
 	screenshot?: DocScreenshot;
 	propsTable?: DocPropRow[];
