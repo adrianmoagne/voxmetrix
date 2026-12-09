@@ -316,7 +316,7 @@ export const DOC_PAGES: DocPage[] = [
 				callout: {
 					tone: "warning",
 					title: "Salve com frequência",
-					body: "Nada é salvo sozinho. O aviso **Unsaved changes** no alto lembra que há alterações. Clique em **Save Experiment** (ou `Ctrl+S`) de vez em quando.",
+					body: "Nada é salvo sozinho. O aviso **Unsaved changes** no alto lembra que há alterações. Clique em **Save Experiment**.",
 				},
 			},
 			{
@@ -520,6 +520,239 @@ export const DOC_PAGES: DocPage[] = [
 					"**Dividir participantes em grupos:** veja [Condições](/docs/dados/condicoes).",
 					"**Entender cada opção do rastreamento:** veja [Eye Tracking](/docs/comportamentos/eye-tracking).",
 					"**Ver um estudo completo:** o experimento do estudo Tagarela está em `experiments/tagarela/EyeMOS.experiment.json` no repositório.",
+				],
+			},
+		],
+	},
+	{
+		categoryId: "introducao",
+		slug: "guia-xab",
+		title: "Guia Rápido: um teste XAB",
+		badge: "Tutorial",
+		summary:
+			"Monte um teste XAB: o participante ouve uma referência X e duas amostras, A e B, e escolhe qual delas é mais semelhante a X. Qual sistema toca em A e qual toca em B é sorteado a cada tentativa.",
+		keywords: [
+			"tutorial",
+			"xab",
+			"abx",
+			"comparação",
+			"preferência",
+			"referência",
+			"similaridade",
+			"shuffle stimuli",
+			"passo a passo",
+			"primeiro experimento",
+		],
+		sections: [
+			{
+				id: "resultado-xab",
+				title: "O que você vai montar",
+				paragraphs: [
+					"Um teste de comparação com dois blocos. Primeiro, o participante lê as instruções e clica em **Começar**. Depois, em cada tentativa, ele ouve a referência **X** (ex.: a voz natural) e duas amostras, **A** e **B** (ex.: a mesma frase gerada por dois sistemas), e escolhe qual amostra soa mais parecida com X.",
+					"A cada tentativa, o VoxMetrix sorteia qual sistema toca em **A** e qual toca em **B**. Assim, uma tendência a escolher sempre a mesma posição não favorece nenhum dos sistemas.",
+				],
+				screenshot: {
+					src: "/docs/xab_00_resultado.png",
+					alt: "Preview da tela Comparação com os players X, A e B empilhados no centro e a escala A/B logo abaixo",
+					caption:
+						"Uma tentativa vista pelo participante: X, A e B empilhados no centro e a escala de resposta logo abaixo, liberada depois que os três áudios terminam.",
+				},
+				bullets: [
+					"**Você vai precisar de:** para cada frase, 3 links de áudio: a referência X e as amostras dos dois sistemas comparados.",
+					"**Nomes usados neste guia:** bloco `Instruções` com a tela `Boas-vindas`, e bloco `Avaliação` com a tela `Comparação`. Na planilha, as colunas `x`, `sistema_1` e `sistema_2`.",
+				],
+				callout: {
+					tone: "tip",
+					title: "Prefere começar pelo exemplo pronto?",
+					body: "[Baixe o exemplo deste guia](/docs/xab-simples.experiment.json) e use **Import** na página do seu projeto. Ele já vem com 4 comparações e abre exatamente como nas imagens abaixo.",
+				},
+			},
+			{
+				id: "criar-xab",
+				title: "1. Crie o projeto e o experimento",
+				steps: [
+					"Em **Projects**, clique em **Create New**, escreva o nome do projeto (ex.: `Meu projeto`) e clique em **Create**.",
+					"Clique no projeto na lista para abri-lo e depois em **New Experiment**. O editor abre na aba **BLOCKS**.",
+					"Na barra superior, clique no nome `New Experiment` e troque por `Meu primeiro XAB`. Salve com **Save Experiment** (ou `Ctrl+S`) de vez em quando: nada é salvo sozinho.",
+				],
+				screenshot: {
+					src: "/docs/eyemos_01_novo_projeto.png",
+					alt: "Janela New Project com o campo Name preenchido com Meu projeto e o botão Create",
+					caption: "A janela New Project. Só o nome é obrigatório.",
+				},
+			},
+			{
+				id: "instrucoes-xab",
+				title: "2. Bloco de instruções",
+				steps: [
+					"Clique em **+ Add Block** e troque o nome `Block 1` por `Instruções`.",
+					"Dentro dele, **+ Add Step → Screen**. No Editor de Tela, troque `New Screen` por `Boas-vindas`.",
+					"Em **CHILDREN → Add Entity**, escolha **Text** e escreva a tarefa no campo **TEXT**. Por exemplo: `Em cada tela você vai ouvir uma **referência X** e duas amostras, **A** e **B**. Indique qual amostra é **mais semelhante** à referência X. Ouça os três áudios até o fim antes de responder.` Use `20` em **FONT SIZE**.",
+					"Opcional: adicione outro **Text**, mova-o para a célula do meio, no alto, e escreva `Bem-vindo(a)!` com `28` em **FONT SIZE**.",
+					"Volte à aba **CHILDREN**, clique em **Add Entity → Continue Button**, mova-o para a célula do meio, embaixo, e troque **LABEL** por `Começar`.",
+					"Clique em **← Back** para voltar à lista de blocos.",
+				],
+				screenshot: {
+					src: "/docs/xab_02_instrucoes.png",
+					alt: "Tela Boas-vindas com o Text das instruções no centro e o ContinueButton embaixo",
+					caption:
+						"A tela Boas-vindas: instruções no centro e o botão Começar embaixo. O bloco roda uma vez, pois tem 1 linha na planilha.",
+				},
+			},
+			{
+				id: "referencia-xab",
+				title: "3. Bloco de avaliação: a referência X",
+				steps: [
+					"Clique em **+ Add Block** abaixo do primeiro bloco e troque `Block 2` por `Avaliação`.",
+					"Dentro de `Avaliação`, **+ Add Step → Screen**. No Editor de Tela, troque `New Screen` por `Comparação`.",
+					"Em **CHILDREN → Add Entity**, escolha **Audio Player**. Ele entra na célula do centro; deixe-o lá.",
+					"Em **AUDIO SOURCE**, clique no selo **VALUE** para trocá-lo por **BINDING** e digite `x` no campo **Column name**.",
+					"Em **LABEL**, escreva `X (referência)`. Deixe **AUTOPLAY** e **HIDDEN** desmarcados: o participante toca cada áudio quando quiser, quantas vezes quiser.",
+				],
+				screenshot: {
+					src: "/docs/xab_03_referencia.png",
+					alt: "Tela Comparação com o AudioPlayer na célula do centro; PROPERTIES com AUDIO SOURCE em BINDING = x e LABEL = X (referência)",
+					caption:
+						"O player da referência na célula do centro: AUDIO SOURCE em BINDING, coluna `x`, e LABEL = `X (referência)`.",
+				},
+			},
+			{
+				id: "amostras-xab",
+				title: "4. Adicione as amostras A e B",
+				steps: [
+					"Volte à aba **CHILDREN**, clique em **Add Entity → Audio Player**. Ele entra na célula do centro, abaixo do X. Troque **AUDIO SOURCE** para **BINDING**, digite `sistema_1` em **Column name** e escreva `A` em **LABEL**. No fim de PROPERTIES, em **SPACE ABOVE (PX)**, coloque `24` para separar um pouco a referência das amostras.",
+					"Adicione mais um **Audio Player**. Ele entra na mesma célula, abaixo do A (o número no canto da célula mostra quantos componentes ela tem). Troque **AUDIO SOURCE** para **BINDING**, digite `sistema_2` e escreva `B` em **LABEL**.",
+				],
+				screenshot: {
+					src: "/docs/xab_04_amostras.png",
+					alt: "Tela Comparação com os players X, A e B na célula do centro; PROPERTIES do player B com BINDING = sistema_2",
+					caption:
+						"Os três players empilhados na célula do centro, na ordem X, A, B. O player B está selecionado: coluna `sistema_2`, LABEL = `B`.",
+				},
+				callout: {
+					tone: "info",
+					title: "A e B são posições, sistema_1 e sistema_2 são sistemas",
+					body: "O rótulo `A` fica sempre em cima e o `B` sempre embaixo. No passo 6, o Shuffle Stimuli vai sortear, a cada tentativa, se o player A toca o `sistema_1` ou o `sistema_2`. Por isso as colunas têm nomes de sistema, e não de posição. Evite colocar os players nas células laterais: o player tem largura fixa e pode sair da tela em notebooks.",
+				},
+			},
+			{
+				id: "escala-xab",
+				title: "5. Adicione a escala de resposta",
+				steps: [
+					"Volte à aba **CHILDREN**, clique em **Add Entity → Rating Scale**. Ela entra na célula do centro, abaixo dos players; deixe-a lá. Em **SPACE ABOVE (PX)**, coloque `24`. Com tudo na mesma célula, o conjunto fica centralizado na tela.",
+					"Em **PROMPT**, escreva `Qual amostra é mais semelhante à referência X?`.",
+					"Em **SCALE**, as opções vêm de `1` a `5`. Troque o rótulo (campo da direita) da opção `1` por `A` e o da opção `2` por `B`. Remova as opções `3`, `4` e `5` com o **×**.",
+					"Em **LAYOUT**, escolha **Horizontal row**, para `A` e `B` ficarem lado a lado.",
+					"Preencha **CONFIRM BUTTON** (ex.: `Confirmar`) e **LOCKED HINT** (ex.: `Ouça os três áudios até o fim`).",
+				],
+				screenshot: {
+					src: "/docs/xab_05_escala.png",
+					alt: "Tela Comparação com a RatingScale na célula do centro, abaixo dos players, e PROPERTIES com as opções 1: A e 2: B em layout horizontal",
+					caption:
+						"A RatingScale com duas opções: valor `1` = A e valor `2` = B, em layout horizontal.",
+				},
+				callout: {
+					tone: "tip",
+					title: "A escala espera os três áudios",
+					body: "A RatingScale só libera depois que todos os players da tela tocaram até o fim, inclusive o X. Não é preciso configurar nada para isso. Para permitir empate, adicione uma opção como `0: Sem diferença`.",
+				},
+			},
+			{
+				id: "comportamentos-xab",
+				title: "6. Ative os comportamentos",
+				paragraphs: [
+					"Ainda na tela `Comparação`, abra a aba **BEHAVIORS**. Clicar em um comportamento cinza o ativa (ponto verde) e abre suas opções em **PROPERTIES**. Para ativar o próximo, volte à aba **BEHAVIORS**.",
+				],
+				keyValueTable: {
+					headers: ["Comportamento", "O que fazer"],
+					rows: [
+						[
+							"Advance Rule",
+							"Ativar e mudar **WHEN** para **Responses Complete** (a tela avança assim que a resposta é confirmada).",
+						],
+						[
+							"Shuffle Stimuli",
+							"Ativar e, em **ENTITIES TO SHUFFLE**, marcar os players ligados a `sistema_1` e `sistema_2`. **Deixe o player de `x` desmarcado:** a referência nunca troca de lugar.",
+						],
+						[
+							"Audio Progress",
+							"Opcional: mostra o progresso no canto da tela. Em **LABEL**, você pode escrever `Comparação`.",
+						],
+					],
+				},
+				screenshot: {
+					src: "/docs/xab_06_comportamentos.png",
+					alt: "Aba BEHAVIORS com Advance Rule, Audio Progress e Shuffle Stimuli ativos e as opções de cada um",
+					caption:
+						"Os três comportamentos ativos. Em Shuffle Stimuli, só os players de `sistema_1` e `sistema_2` estão marcados.",
+				},
+				callout: {
+					tone: "warning",
+					title: "Não marque a referência",
+					body: "Se o player de `x` entrar no Shuffle Stimuli, a referência pode tocar no lugar de A ou B e o teste perde o sentido. Ao terminar, clique em **← Back** e depois em **Save Experiment**.",
+				},
+			},
+			{
+				id: "planilha-xab",
+				title: "7. Preencha a planilha",
+				paragraphs: [
+					"Abra a aba **DATA** no menu da esquerda do editor. Ela já tem 2 linhas, uma por bloco. Deixe vazia a linha do bloco `Instruções`: ela só faz o bloco rodar uma vez.",
+				],
+				steps: [
+					"Clique no **+** à direita do cabeçalho, digite `x` e tecle **Enter**. Repita para criar `sistema_1`, `sistema_2` e `frase`.",
+					"Clique em **+ Add trial** até ter uma linha de `Avaliação` para cada frase. Confira a coluna **block** de cada linha nova.",
+					"Em cada linha de `Avaliação`, cole o link da referência em `x`, o áudio do primeiro sistema em `sistema_1` e o do segundo em `sistema_2`. **Os três áudios de uma linha devem ser da mesma frase.**",
+					"Em `frase`, anote um identificador (ex.: `0001`). O participante não vê essa coluna, mas ela vai para os resultados.",
+					"No alto, em **SHUFFLE**, escolha **Within group** para cada participante ouvir as frases em uma ordem diferente.",
+				],
+				screenshot: {
+					src: "/docs/xab_07_planilha.png",
+					alt: "Aba DATA com SHUFFLE em Within group, a linha de Instruções e quatro linhas de Avaliação com x, sistema_1, sistema_2 e frase",
+					caption:
+						"A planilha pronta: a linha 1 é do bloco Instruções; as linhas 2 a 5 são as 4 comparações do bloco Avaliação.",
+				},
+				callout: {
+					tone: "warning",
+					title: "Sempre o mesmo sistema na mesma coluna",
+					body: "Mantenha um sistema em `sistema_1` e o outro em `sistema_2` em todas as linhas. O sorteio de posições é feito pelo Shuffle Stimuli; trocar as colunas à mão só embaralha a análise.",
+				},
+			},
+			{
+				id: "testar-xab",
+				title: "8. Confira, teste e compartilhe",
+				steps: [
+					"Volte à aba **BLOCKS**: `Instruções` deve mostrar **Runs for 1 row** e `Avaliação`, **Runs for N rows** (uma por frase).",
+					"Clique em **Run** para fazer o teste como participante. Nada é gravado nesse modo.",
+					"Salve com **Save Experiment**, clique em `← Meu projeto`, abra o menu **⋯** do experimento, escolha **Invite Participants** e clique em **Copy Link**.",
+				],
+				screenshot: {
+					src: "/docs/xab_08_blocos_final.png",
+					alt: "Aba BLOCKS final de Meu primeiro XAB: Instruções (Runs for 1 row) e Avaliação com Comparação (Runs for 4 rows)",
+					caption:
+						"O experimento completo: Instruções roda uma vez e Avaliação roda uma vez para cada frase da planilha.",
+				},
+			},
+			{
+				id: "analise-xab",
+				title: "9. Leia os resultados",
+				paragraphs: [
+					"A resposta gravada é a **posição** escolhida: valor `1` para A e `2` para B. Para saber qual **sistema** o participante preferiu, cruze a resposta com o sorteio daquela tentativa.",
+				],
+				bullets: [
+					"No **Export JSON**, cada tentativa guarda o sorteio do Shuffle Stimuli: para cada player, a coluna que ele tocou (`shownColumn`). Se a resposta foi `A` e o player A tocou `sistema_2`, o participante escolheu o sistema 2.",
+					"Some as escolhas por sistema e divida pelo total de tentativas para obter a taxa de preferência de cada um (50% indica que os dois soam igualmente próximos da referência).",
+					"Use a coluna `frase` para agrupar as respostas por frase.",
+				],
+			},
+			{
+				id: "proximos-xab",
+				title: "Próximos passos",
+				paragraphs: ["Quando o teste básico estiver funcionando, você pode:"],
+				bullets: [
+					"**Adicionar treino:** crie no bloco `Instruções` uma tela igual à `Comparação`, com links fixos (VALUE), para o participante praticar antes da avaliação.",
+					"**Dividir participantes em grupos:** veja [Condições](/docs/dados/condicoes).",
+					"**Entender o sorteio de posições:** veja [Shuffle Stimuli](/docs/comportamentos/shuffle-stimuli).",
+					"**Ver um estudo completo:** o experimento do estudo Tagarela, com TCLE, treino e questionário final, está em `experiments/tagarela/XAB.experiment.json` no repositório.",
 				],
 			},
 		],

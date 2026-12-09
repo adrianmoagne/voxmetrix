@@ -1,0 +1,284 @@
+{
+  "$type": "voxmetrix/experiment-definition",
+  "exportedAt": "2026-12-08T12:00:00.000Z",
+  "definition": {
+    "schemaVersion": 2,
+    "uid": "48dd9790-dc3b-4290-a365-43d750e0959e",
+    "name": "Meu primeiro XAB",
+    "blocks": [
+      {
+        "uid": "f184ac51-9258-4b96-83a0-73448add89df",
+        "kind": "Block",
+        "name": "Instruções",
+        "props": {},
+        "steps": [
+          {
+            "uid": "9e867ae9-c497-4a5d-99f0-57b76a4cda1f",
+            "kind": "Screen",
+            "name": "Boas-vindas",
+            "props": {
+              "grid": {
+                "type": "3x3",
+                "subtype": "equal"
+              }
+            },
+            "children": [
+              {
+                "uid": "31e978a8-f1b9-4ecc-9490-0bb4ae9ebdaf",
+                "name": "Text",
+                "placement": {
+                  "area": "heading",
+                  "position": "UC",
+                  "order": 0
+                },
+                "kind": "Text",
+                "props": {
+                  "text": "Bem-vindo(a)!",
+                  "fontSize": 28
+                },
+                "phase": "all"
+              },
+              {
+                "uid": "69a6255f-e881-45b3-8019-7ab6f4f2c039",
+                "name": "Text",
+                "placement": {
+                  "area": "content",
+                  "position": "C",
+                  "order": 1
+                },
+                "kind": "Text",
+                "props": {
+                  "text": "Em cada tela você vai ouvir uma **referência X** e duas amostras, **A** e **B**.\n\nIndique qual amostra, A ou B, é **mais semelhante** à referência X.\n\nOuça os três áudios até o fim antes de responder. Você pode ouvir cada um quantas vezes quiser. Use fones de ouvido.",
+                  "fontSize": 20
+                },
+                "phase": "all"
+              },
+              {
+                "uid": "7c2c49a5-ec78-4fc4-a350-03504c4cd0f4",
+                "name": "ContinueButton",
+                "placement": {
+                  "area": "footer",
+                  "position": "BC",
+                  "order": 2
+                },
+                "kind": "ContinueButton",
+                "props": {
+                  "label": "Começar"
+                },
+                "phase": "ready"
+              }
+            ],
+            "behaviors": []
+          }
+        ]
+      },
+      {
+        "uid": "10205023-1eb2-4707-b736-51f3d62147b5",
+        "kind": "Block",
+        "name": "Avaliação",
+        "props": {},
+        "steps": [
+          {
+            "uid": "a924e154-abf9-4ab9-96d1-6b0f198c9d5c",
+            "kind": "Screen",
+            "name": "Comparação",
+            "props": {
+              "grid": {
+                "type": "3x3",
+                "subtype": "equal"
+              }
+            },
+            "children": [
+              {
+                "uid": "d99b8bac-b2e5-46ed-a2d5-f1ac7ca1d11e",
+                "name": "AudioPlayer",
+                "placement": {
+                  "area": "content",
+                  "position": "C",
+                  "order": 0
+                },
+                "kind": "AudioPlayer",
+                "props": {
+                  "audioSrc": {
+                    "kind": "binding",
+                    "column": "x"
+                  },
+                  "label": "X (referência)"
+                },
+                "phase": "stimulus"
+              },
+              {
+                "uid": "009e2175-1347-4c49-a8e4-2bce079acb11",
+                "name": "AudioPlayer",
+                "placement": {
+                  "area": "content",
+                  "position": "C",
+                  "order": 1,
+                  "spaceBefore": 24
+                },
+                "kind": "AudioPlayer",
+                "props": {
+                  "audioSrc": {
+                    "kind": "binding",
+                    "column": "sistema_1"
+                  },
+                  "label": "A"
+                },
+                "phase": "stimulus"
+              },
+              {
+                "uid": "7178b2d6-eb0b-4e88-8ca2-37462d285876",
+                "name": "AudioPlayer",
+                "placement": {
+                  "area": "content",
+                  "position": "C",
+                  "order": 2
+                },
+                "kind": "AudioPlayer",
+                "props": {
+                  "audioSrc": {
+                    "kind": "binding",
+                    "column": "sistema_2"
+                  },
+                  "label": "B"
+                },
+                "phase": "stimulus"
+              },
+              {
+                "uid": "8bd4423f-202e-41e5-ac13-5691721b5d34",
+                "name": "RatingScale",
+                "placement": {
+                  "area": "content",
+                  "position": "C",
+                  "order": 3,
+                  "spaceBefore": 24
+                },
+                "kind": "RatingScale",
+                "props": {
+                  "prompt": "Qual amostra é mais semelhante à referência X?",
+                  "scale": [
+                    {
+                      "value": 1,
+                      "label": "A"
+                    },
+                    {
+                      "value": 2,
+                      "label": "B"
+                    }
+                  ],
+                  "layout": "horizontal",
+                  "confirmLabel": "Confirmar",
+                  "lockedHint": "Ouça os três áudios até o fim"
+                },
+                "phase": "response"
+              }
+            ],
+            "behaviors": [
+              {
+                "uid": "83c74a2a-df90-4d2e-86fc-368b19ad5294",
+                "kind": "AdvanceRule",
+                "name": "Advance Rule",
+                "props": {
+                  "when": "responses-complete"
+                }
+              },
+              {
+                "uid": "c04c2f90-d57c-4490-97d7-2358ac2c658d",
+                "kind": "AudioProgress",
+                "name": "Audio Progress",
+                "props": {
+                  "label": "Comparação"
+                }
+              },
+              {
+                "uid": "52ef21c1-5d3d-4ef3-9657-a500844f6fe3",
+                "kind": "ShuffleStimuli",
+                "name": "Shuffle Stimuli",
+                "props": {
+                  "entityUids": [
+                    "009e2175-1347-4c49-a8e4-2bce079acb11",
+                    "7178b2d6-eb0b-4e88-8ca2-37462d285876"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "spreadsheet": {
+      "columns": [
+        {
+          "key": "x",
+          "type": "string"
+        },
+        {
+          "key": "sistema_1",
+          "type": "string"
+        },
+        {
+          "key": "sistema_2",
+          "type": "string"
+        },
+        {
+          "key": "frase",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        {
+          "uid": "1561b79b-3268-474c-81ea-7720f85cd634",
+          "blockUid": "f184ac51-9258-4b96-83a0-73448add89df",
+          "values": {
+            "x": "",
+            "sistema_1": "",
+            "sistema_2": "",
+            "frase": ""
+          }
+        },
+        {
+          "uid": "ba852269-dd24-4d36-898a-850aafa06c7e",
+          "blockUid": "10205023-1eb2-4707-b736-51f3d62147b5",
+          "values": {
+            "x": "https://res.cloudinary.com/dksemmwll/video/upload/gt_0001_hisqx8.flac",
+            "sistema_1": "https://res.cloudinary.com/dksemmwll/video/upload/chatterbox_0001_yljist.flac",
+            "sistema_2": "https://res.cloudinary.com/dksemmwll/video/upload/orpheus_random_0001_rapslm.flac",
+            "frase": "0001"
+          }
+        },
+        {
+          "uid": "7d241dfc-aabd-4958-bd0f-a11005f64da9",
+          "blockUid": "10205023-1eb2-4707-b736-51f3d62147b5",
+          "values": {
+            "x": "https://res.cloudinary.com/dksemmwll/video/upload/gt_0004_jewrze.flac",
+            "sistema_1": "https://res.cloudinary.com/dksemmwll/video/upload/chatterbox_0004_m9xyf1.flac",
+            "sistema_2": "https://res.cloudinary.com/dksemmwll/video/upload/orpheus_random_0004_utgadf.flac",
+            "frase": "0004"
+          }
+        },
+        {
+          "uid": "6e023b95-d6d3-4cfb-a878-fc8eb0ffbcf5",
+          "blockUid": "10205023-1eb2-4707-b736-51f3d62147b5",
+          "values": {
+            "x": "https://res.cloudinary.com/dksemmwll/video/upload/gt_0005_ow3c1s.flac",
+            "sistema_1": "https://res.cloudinary.com/dksemmwll/video/upload/chatterbox_0005_kryebk.flac",
+            "sistema_2": "https://res.cloudinary.com/dksemmwll/video/upload/orpheus_random_0005_lcrvw5.flac",
+            "frase": "0005"
+          }
+        },
+        {
+          "uid": "9eaad390-e97d-45fc-8eeb-f14c338ab475",
+          "blockUid": "10205023-1eb2-4707-b736-51f3d62147b5",
+          "values": {
+            "x": "https://res.cloudinary.com/dksemmwll/video/upload/gt_0007_zaabln.flac",
+            "sistema_1": "https://res.cloudinary.com/dksemmwll/video/upload/chatterbox_0007_o6bicn.flac",
+            "sistema_2": "https://res.cloudinary.com/dksemmwll/video/upload/orpheus_random_0007_e4azq9.flac",
+            "frase": "0007"
+          }
+        }
+      ],
+      "shuffleMode": "within-group"
+    },
+    "description": "Exemplo da documentação: 4 comparações XAB entre dois sistemas de síntese."
+  }
+}
