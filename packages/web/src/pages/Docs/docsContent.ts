@@ -33,9 +33,37 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				id: "hierarquia",
 				title: "Como um experimento é organizado",
-				paragraphs: [
-					"Todo experimento segue a mesma hierarquia: **Projeto → Experimento → Blocos → Etapas**. Um projeto agrupa experimentos relacionados. Cada experimento é uma sequência de blocos. Cada bloco é uma sequência de etapas (telas, fixação, calibração etc.).",
-					"O conteúdo que muda de uma tela para outra (o áudio, a imagem, o texto) pode ser vinculado à **planilha DATA**, em que as telas  apontam para colunas da planilha. Assim, uma única tela de avaliação serve para dezenas de estímulos.",
+				blocks: [
+					{
+						type: "paragraph",
+						text: "Todo experimento segue a mesma hierarquia: **Projeto → Experimento → Blocos → Etapas**. Um projeto agrupa experimentos relacionados.",
+					},
+					{
+						type: "screenshot",
+						screenshot: {
+							src: "/docs/visao_geral_projetos.png",
+							alt: "Tela My Projects mostrando projetos e o botão Create New",
+							caption:
+								"Tela inicial My Projects: onde você cria e organiza projetos e experimentos.",
+						},
+					},
+					{
+						type: "paragraph",
+						text: "Cada experimento é uma sequência de blocos. Cada bloco é uma sequência de etapas (telas, fixação, calibração etc.).",
+					},
+					{
+						type: "screenshot",
+						screenshot: {
+							src: "/docs/visao_geral_blocos_etapas.png",
+							alt: "Aba BLOCKS do editor destacando blocos (Instruções e Avaliação) e suas etapas (Boas-vindas, Calibration, Validation e Tentativa)",
+							caption:
+								"O editor: barra superior (nome, Run, Save Experiment), navegação lateral (BLOCKS, DATA, RESULTS, SETTINGS) e os blocos com suas etapas. A legenda à direita de cada bloco diz quantas vezes ele roda.",
+						},
+					},
+					{
+						type: "paragraph",
+						text: "O conteúdo que muda de uma tela para outra (o áudio, a imagem, o texto) pode ser vinculado à **planilha DATA**, em que as telas apontam para colunas da planilha. Assim, uma única tela de avaliação serve para dezenas de estímulos.",
+					},
 				],
 				keyValueTable: {
 					headers: ["Área do editor", "Para que serve"],
@@ -45,12 +73,6 @@ export const DOC_PAGES: DocPage[] = [
 						["RESULTS", "Sessões coletadas dos participantes e exportação em CSV ou JSON."],
 						["SETTINGS", "Nome, descrição e atribuição de condições."],
 					],
-				},
-				screenshot: {
-					src: "/docs/eyemos_11_blocos_final.png",
-					alt: "Aba BLOCKS do editor de experimentos com dois blocos e suas etapas",
-					caption:
-						"O editor: barra superior (nome, Run, Save Experiment), navegação lateral (BLOCKS, DATA, RESULTS, SETTINGS) e os blocos com suas etapas. A legenda à direita de cada bloco diz quantas vezes ele roda.",
 				},
 			},
 			{

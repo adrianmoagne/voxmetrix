@@ -13,12 +13,7 @@ import {
 	X,
 } from "react-feather";
 import { useNavigate, useParams } from "react-router";
-import {
-	DEFAULT_DOC_CATEGORY,
-	DEFAULT_DOC_SLUG,
-	DOC_CATEGORIES,
-	DOC_PAGES,
-} from "./docsContent";
+import { DEFAULT_DOC_CATEGORY, DEFAULT_DOC_SLUG, DOC_CATEGORIES, DOC_PAGES } from "./docsContent";
 import type { DocPage } from "./docs.types";
 import S from "./Docs.styles";
 
@@ -29,6 +24,10 @@ const categoryLabelOf = (categoryId: string): string =>
 	DOC_CATEGORIES.find((cat) => cat.id === categoryId)?.label ?? categoryId;
 
 const SCROLL_SPY_OFFSET = 96;
+const HIDE_DOC_EXAMPLE_DOWNLOADS = import.meta.env.VITE_HIDE_DOC_EXAMPLE_DOWNLOADS === "true";
+
+const isDownloadExampleCallout = (body?: string): boolean =>
+	Boolean(body && body.includes(".experiment.json"));
 
 /** Renders `code`, **bold**, and `[label](href)` spans inside a content string. */
 const renderInline = (text: string, onNavigate?: (href: string) => void): React.ReactNode =>
@@ -49,7 +48,7 @@ const renderInline = (text: string, onNavigate?: (href: string) => void): React.
 									if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 									event.preventDefault();
 									onNavigate(href);
-								}
+							  }
 							: undefined
 					}
 				>
@@ -77,10 +76,15 @@ const matchesQuery = (page: DocPage, query: string): boolean => {
 		...page.sections.flatMap((section) => [
 			section.title,
 			...(section.paragraphs ?? []),
+			...(section.blocks ?? []).map((block) =>
+				block.type === "paragraph" ? block.text : block.screenshot.caption
+			),
 			...(section.bullets ?? []),
 			...(section.steps ?? []),
-			section.callout?.title ?? "",
-			section.callout?.body ?? "",
+			...(section.callout &&
+			!(HIDE_DOC_EXAMPLE_DOWNLOADS && isDownloadExampleCallout(section.callout.body))
+				? [section.callout.title, section.callout.body]
+				: []),
 			...(section.keyValueTable?.rows ?? []).flat(),
 			...(section.propsTable ?? []).flatMap((row) => [row.name, row.uiLabel, row.description]),
 		]),
@@ -134,7 +138,7 @@ const Docs: React.FC = () => {
 			}
 			const atBottom =
 				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-			setActiveSectionId(atBottom ? (sectionIds[sectionIds.length - 1] ?? current) : current);
+			setActiveSectionId(atBottom ? sectionIds[sectionIds.length - 1] ?? current : current);
 		};
 		updateActiveSection();
 		window.addEventListener("scroll", updateActiveSection, { passive: true });
@@ -249,8 +253,7 @@ const Docs: React.FC = () => {
 								<S.NavList>
 									{pagesInCategory.map((page) => {
 										const isActive =
-											page.categoryId === activePage.categoryId &&
-											page.slug === activePage.slug;
+											page.categoryId === activePage.categoryId && page.slug === activePage.slug;
 										return (
 											<S.NavLink
 												key={`${page.categoryId}/${page.slug}`}
@@ -292,6 +295,25 @@ const Docs: React.FC = () => {
 									<S.Paragraph key={index}>{renderInline(paragraph, navigate)}</S.Paragraph>
 								))}
 
+								{section.blocks?.map((block, index) =>
+									block.type === "paragraph" ? (
+										<S.Paragraph key={index}>{renderInline(block.text, navigate)}</S.Paragraph>
+									) : (
+										<S.Figure key={index}>
+											<S.ScreenshotImg
+												src={block.screenshot.src}
+												alt={block.screenshot.alt}
+												$compact={block.screenshot.compact}
+												onClick={() => setLightboxSrc(block.screenshot.src)}
+											/>
+											<S.FigCaption>
+												{renderInline(block.screenshot.caption, navigate)} (clique na imagem para
+												ampliar)
+											</S.FigCaption>
+										</S.Figure>
+									)
+								)}
+
 								{section.steps && (
 									<S.StepList>
 										{section.steps.map((step, index) => (
@@ -317,7 +339,8 @@ const Docs: React.FC = () => {
 											onClick={() => setLightboxSrc(section.screenshot!.src)}
 										/>
 										<S.FigCaption>
-											{renderInline(section.screenshot.caption, navigate)} (clique na imagem para ampliar)
+											{renderInline(section.screenshot.caption, navigate)} (clique na imagem para
+											ampliar)
 										</S.FigCaption>
 									</S.Figure>
 								)}
@@ -370,11 +393,7 @@ const Docs: React.FC = () => {
 															<S.CodePill>{row.type}</S.CodePill>
 														</td>
 														<td>
-															{row.defaultValue ? (
-																<S.CodePill>{row.defaultValue}</S.CodePill>
-															) : (
-																"—"
-															)}
+															{row.defaultValue ? <S.CodePill>{row.defaultValue}</S.CodePill> : "—"}
 														</td>
 														<td>
 															<S.BindablePill $yes={!!row.bindable}>
@@ -389,14 +408,17 @@ const Docs: React.FC = () => {
 									</S.TableWrapper>
 								)}
 
-								{section.callout && (
-									<S.Callout $tone={section.callout.tone}>
-										<S.CalloutTitle $tone={section.callout.tone}>
-											{section.callout.title}
-										</S.CalloutTitle>
-										<S.CalloutBody>{renderInline(section.callout.body, navigate)}</S.CalloutBody>
-									</S.Callout>
-								)}
+								{section.callout &&
+									!(
+										HIDE_DOC_EXAMPLE_DOWNLOADS && isDownloadExampleCallout(section.callout.body)
+									) && (
+										<S.Callout $tone={section.callout.tone}>
+											<S.CalloutTitle $tone={section.callout.tone}>
+												{section.callout.title}
+											</S.CalloutTitle>
+											<S.CalloutBody>{renderInline(section.callout.body, navigate)}</S.CalloutBody>
+										</S.Callout>
+									)}
 							</S.Section>
 						))}
 

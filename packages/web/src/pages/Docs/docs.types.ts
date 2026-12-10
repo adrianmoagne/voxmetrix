@@ -23,10 +23,16 @@ export interface DocScreenshot {
 	compact?: boolean;
 }
 
+export type DocFlowBlock =
+	| { type: "paragraph"; text: string }
+	| { type: "screenshot"; screenshot: DocScreenshot };
+
 export interface DocSection {
 	id: string;
 	title: string;
 	paragraphs?: string[];
+	/** Ordered paragraphs and screenshots when a section interleaves figures with text. */
+	blocks?: DocFlowBlock[];
 	bullets?: string[];
 	/** Numbered, ordered instructions (rendered as 1., 2., 3.). */
 	steps?: string[];
