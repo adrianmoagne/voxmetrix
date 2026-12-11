@@ -341,7 +341,11 @@ const Docs: React.FC = () => {
 												<li key={index}>
 													{renderInline(step.text, navigate)}
 													{Array.isArray(step.screenshot) ? (
-														<S.FigureRow>{step.screenshot.map(renderFigure)}</S.FigureRow>
+														step.screenshotLayout === "stack" ? (
+															step.screenshot.map(renderFigure)
+														) : (
+															<S.FigureRow>{step.screenshot.map(renderFigure)}</S.FigureRow>
+														)
 													) : (
 														renderFigure(step.screenshot)
 													)}

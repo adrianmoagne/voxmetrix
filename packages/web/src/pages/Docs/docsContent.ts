@@ -191,11 +191,20 @@ export const DOC_PAGES: DocPage[] = [
 					},
 					{
 						text: "Na aba **CHILDREN**, clique em **Add Entity** e escolha **Text**. Ele entra na célula do centro e a aba **PROPERTIES** abre: escreva as instruções no campo **TEXT** (ex.: `Você vai ouvir alguns áudios e dar uma nota de 1 a 5 para cada um.`).",
-						screenshot: {
-							src: "/docs/mos_02c_texto.png",
-							alt: "Editor de Tela Texto inicial com o Text na célula central e a aba PROPERTIES mostrando o texto das instruções",
-							caption: "O Text na célula do centro, com as instruções no campo **TEXT**.",
-						},
+						screenshotLayout: "stack",
+						screenshot: [
+							{
+								src: "/docs/eyemos_04_catalogo.png",
+								alt: "Janela Add Entity com Audio Player, Image, Text, Rating Scale, Text Highlighter e Continue Button",
+								caption:
+									"A janela **Add Entity**, aberta pelo botão **Add Entity** da aba **CHILDREN**. Escolha **Text**.",
+							},
+							{
+								src: "/docs/mos_02c_texto.png",
+								alt: "Editor de Tela Texto inicial com o Text na célula central e a aba PROPERTIES mostrando o texto das instruções",
+								caption: "O Text na célula do centro, com as instruções no campo **TEXT**.",
+							},
+						],
 					},
 					{
 						text: "Volte à aba **CHILDREN**, clique em **Add Entity** e escolha **Continue Button**. Ele também entra na célula do centro, abaixo do texto. Em **LABEL**, troque `Continue` por `Começar`.",
@@ -251,12 +260,21 @@ export const DOC_PAGES: DocPage[] = [
 					},
 					{
 						text: "Em **CHILDREN → Add Entity**, escolha **Audio Player**. Em **PROPERTIES**, clique no selo **VALUE** ao lado de **AUDIO SOURCE** para trocá-lo por **BINDING** e digite `audio` no campo **Column name**.",
-						screenshot: {
-							src: "/docs/mos_03_audio.png",
-							alt: "Tela Nota com AudioPlayer na célula central e AUDIO SOURCE em BINDING apontando para a coluna audio",
-							caption:
-								"AudioPlayer na tela Nota com AUDIO SOURCE em BINDING, lendo a coluna `audio` da planilha.",
-						},
+						screenshotLayout: "stack",
+						screenshot: [
+							{
+								src: "/docs/mos_03c_valor_binding.png",
+								compact: true,
+								alt: "Painel PROPERTIES do AudioPlayer com uma seta vermelha apontando para o selo VALUE ao lado de AUDIO SOURCE",
+								caption: "Clique no selo **VALUE** ao lado de **AUDIO SOURCE** para trocá-lo por **BINDING**.",
+							},
+							{
+								src: "/docs/mos_03_audio.png",
+								alt: "Tela Nota com AudioPlayer na célula central e AUDIO SOURCE em BINDING apontando para a coluna audio",
+								caption:
+									"AudioPlayer na tela Nota com AUDIO SOURCE em BINDING, lendo a coluna `audio` da planilha.",
+							},
+						],
 					},
 				],
 			},

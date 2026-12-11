@@ -30,7 +30,14 @@ export type DocFlowBlock =
 	| { type: "screenshot"; screenshot: DocScreenshot };
 
 /** A numbered step; use the object form to show one or more screenshots right below that step. */
-export type DocStep = string | { text: string; screenshot: DocScreenshot | DocScreenshot[] };
+export type DocStep =
+	| string
+	| {
+			text: string;
+			screenshot: DocScreenshot | DocScreenshot[];
+			/** How multiple screenshots are arranged; defaults to side by side ("row"). */
+			screenshotLayout?: "row" | "stack";
+	  };
 
 export interface DocSection {
 	id: string;
