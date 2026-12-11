@@ -14,7 +14,7 @@ import {
 } from "react-feather";
 import { useNavigate, useParams } from "react-router";
 import { DEFAULT_DOC_CATEGORY, DEFAULT_DOC_SLUG, DOC_CATEGORIES, DOC_PAGES } from "./docsContent";
-import type { DocPage } from "./docs.types";
+import type { DocPage, DocScreenshot } from "./docs.types";
 import S from "./Docs.styles";
 
 const buildDocPath = (categoryId: string, slug: string): string =>
@@ -80,7 +80,11 @@ const matchesQuery = (page: DocPage, query: string): boolean => {
 				block.type === "paragraph" ? block.text : block.screenshot.caption
 			),
 			...(section.bullets ?? []),
-			...(section.steps ?? []),
+			...(section.steps ?? []).flatMap((step) =>
+				typeof step === "string"
+					? [step]
+					: [step.text, ...[step.screenshot].flat().map((shot) => shot.caption)]
+			),
 			...(section.callout &&
 			!(HIDE_DOC_EXAMPLE_DOWNLOADS && isDownloadExampleCallout(section.callout.body))
 				? [section.callout.title, section.callout.body]
@@ -170,6 +174,20 @@ const Docs: React.FC = () => {
 	const toggleTheme = () => {
 		swap(currentTheme === "dark" ? "light" : "dark");
 	};
+
+	const renderFigure = (shot: DocScreenshot) => (
+		<S.Figure key={shot.src} $grow={shot.aspectRatio}>
+			<S.ScreenshotImg
+				src={shot.src}
+				alt={shot.alt}
+				$compact={shot.compact}
+				onClick={() => setLightboxSrc(shot.src)}
+			/>
+			<S.FigCaption>
+				{renderInline(shot.caption, navigate)} (clique na imagem para ampliar)
+			</S.FigCaption>
+		</S.Figure>
+	);
 
 	return (
 		<S.Shell data-docs-shell>
@@ -316,9 +334,20 @@ const Docs: React.FC = () => {
 
 								{section.steps && (
 									<S.StepList>
-										{section.steps.map((step, index) => (
-											<li key={index}>{renderInline(step, navigate)}</li>
-										))}
+										{section.steps.map((step, index) =>
+											typeof step === "string" ? (
+												<li key={index}>{renderInline(step, navigate)}</li>
+											) : (
+												<li key={index}>
+													{renderInline(step.text, navigate)}
+													{Array.isArray(step.screenshot) ? (
+														<S.FigureRow>{step.screenshot.map(renderFigure)}</S.FigureRow>
+													) : (
+														renderFigure(step.screenshot)
+													)}
+												</li>
+											)
+										)}
 									</S.StepList>
 								)}
 

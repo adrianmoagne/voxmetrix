@@ -21,11 +21,16 @@ export interface DocScreenshot {
 	caption: string;
 	/** Show at natural size (centered) instead of stretching to the article width. */
 	compact?: boolean;
+	/** Image width ÷ height; side-by-side figures use it to share one height. */
+	aspectRatio?: number;
 }
 
 export type DocFlowBlock =
 	| { type: "paragraph"; text: string }
 	| { type: "screenshot"; screenshot: DocScreenshot };
+
+/** A numbered step; use the object form to show one or more screenshots right below that step. */
+export type DocStep = string | { text: string; screenshot: DocScreenshot | DocScreenshot[] };
 
 export interface DocSection {
 	id: string;
@@ -35,7 +40,7 @@ export interface DocSection {
 	blocks?: DocFlowBlock[];
 	bullets?: string[];
 	/** Numbered, ordered instructions (rendered as 1., 2., 3.). */
-	steps?: string[];
+	steps?: DocStep[];
 	callout?: DocCallout;
 	screenshot?: DocScreenshot;
 	propsTable?: DocPropRow[];

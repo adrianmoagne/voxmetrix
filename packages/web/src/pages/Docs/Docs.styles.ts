@@ -423,12 +423,32 @@ const InlineCode = styled.code`
 	overflow-wrap: anywhere;
 `;
 
-const Figure = styled.figure`
+const Figure = styled.figure<{ $grow?: number }>`
 	margin: 18px 0 22px;
 	padding: 10px;
 	border-radius: 12px;
 	background: ${({ theme }) => theme.main.backgroundTwo};
 	border: 1px solid ${({ theme }) => theme.main.border};
+	${({ $grow }) => ($grow ? `flex: ${$grow} 1 0;` : "")}
+`;
+
+/** Lays out several figures of one step side by side, using the list indent for extra width. */
+const FigureRow = styled.div`
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 16px 0 20px -22px;
+
+	& > figure {
+		margin: 0;
+		padding: 6px;
+		min-width: 200px;
+	}
+
+	@media (max-width: 720px) {
+		margin-left: 0;
+	}
 `;
 
 const ScreenshotImg = styled.img<{ $compact?: boolean }>`
@@ -708,6 +728,7 @@ export default {
 	InlineCode,
 	InlineLink,
 	Figure,
+	FigureRow,
 	ScreenshotImg,
 	FigCaption,
 	TableWrapper,

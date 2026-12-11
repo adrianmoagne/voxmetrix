@@ -141,32 +141,88 @@ export const DOC_PAGES: DocPage[] = [
 				id: "criar",
 				title: "1. Crie o projeto e o experimento",
 				steps: [
-					"Em **My Projects**, clique em **Create New**, escreva o nome do projeto (ex.: `Meu projeto`) e clique em **Create**.",
-					"Clique no projeto na lista para abri-lo e depois em **New Experiment**. O editor abre na aba **BLOCKS**.",
-					"Na barra superior, clique no nome `New Experiment` e troque por `Meu primeiro MOS`. Salve com **Save Experiment**; enquanto houver algo por salvar, aparece o aviso **Unsaved changes**.",
+					{
+						text: "Em **My Projects**, clique em **Create New**, escreva o nome do projeto (ex.: `Meu projeto`) e clique em **Create**.",
+						screenshot: {
+							src: "/docs/eyemos_01_novo_projeto.png",
+							alt: "Janela New Project com o campo Name preenchido com Meu projeto e o botão Create",
+							caption: "A janela New Project. Só o nome é obrigatório.",
+						},
+					},
+					{
+						text: "Clique no projeto na lista para abri-lo e depois em **New Experiment**. O editor abre na aba **BLOCKS**.",
+						screenshot: {
+							src: "/docs/mos_01_abrir_projeto.png",
+							alt: "Página do projeto Meu projeto, ainda sem experimentos, com os botões Import e New Experiment",
+							caption:
+								"A página do projeto. O botão **New Experiment** fica no canto superior direito.",
+						},
+					},
+					{
+						text: "Na barra superior, clique no nome `New Experiment` e troque por `Meu primeiro MOS`. Salve com **Save Experiment**; enquanto houver algo por salvar, aparece o aviso **Unsaved changes**.",
+						screenshot: {
+							src: "/docs/mos_01_nome_experimento.png",
+							alt: "Barra superior do editor com o nome Meu primeiro MOS, o aviso Unsaved changes e os botões Run e Save Experiment",
+							caption:
+								"O editor com o nome já trocado. O aviso **Unsaved changes** some depois de clicar em **Save Experiment**.",
+						},
+					},
 				],
-				screenshot: {
-					src: "/docs/eyemos_01_novo_projeto.png",
-					alt: "Janela New Project com o campo Name preenchido com Meu projeto e o botão Create",
-					caption: "A janela New Project. Só o nome é obrigatório.",
-				},
 			},
 			{
 				id: "instrucoes",
 				title: "2. Bloco de instruções",
 				steps: [
-					"Clique em **+ Add Block**. Clique no nome `Block 1` e troque por `Instruções`.",
-					"Dentro dele, **+ Add Step → Screen**. O Editor de Tela abre na hora; troque `New Screen` (campo do alto à esquerda) por `Texto inicial`.",
-					"Na aba **CHILDREN**, clique em **Add Entity** e escolha **Text**. Ele entra na célula do centro e a aba **PROPERTIES** abre: escreva as instruções no campo **TEXT** (ex.: `Você vai ouvir alguns áudios e dar uma nota de 1 a 5 para cada um.`).",
-					"Volte à aba **CHILDREN**, clique em **Add Entity** e escolha **Continue Button**. Ele também entra na célula do centro, abaixo do texto. Em **LABEL**, troque `Continue` por `Começar`.",
-					"Clique em **← Back** (canto superior esquerdo) para voltar à lista de blocos.",
+					{
+						text: "Clique em **+ Add Block**. Clique no nome `Block 1` e troque por `Instruções`.",
+						screenshot: {
+							src: "/docs/mos_02a_bloco.png",
+							alt: "Aba BLOCKS com o bloco Instruções recém-criado, ainda sem etapas, e o selo Runs for 1 row",
+							caption: "O bloco `Instruções` criado e renomeado, ainda vazio.",
+						},
+					},
+					{
+						text: "Dentro dele, **+ Add Step → Screen**. O Editor de Tela abre na hora; troque `New Screen` (campo do alto à esquerda) por `Texto inicial`.",
+						screenshot: {
+							src: "/docs/mos_02b_add_step.png",
+							alt: "Menu do botão Add Step aberto com as opções Screen, Fixation, Calibration, Validation e Feedback",
+							caption: "O menu **+ Add Step**. Escolha **Screen**.",
+						},
+					},
+					{
+						text: "Na aba **CHILDREN**, clique em **Add Entity** e escolha **Text**. Ele entra na célula do centro e a aba **PROPERTIES** abre: escreva as instruções no campo **TEXT** (ex.: `Você vai ouvir alguns áudios e dar uma nota de 1 a 5 para cada um.`).",
+						screenshot: {
+							src: "/docs/mos_02c_texto.png",
+							alt: "Editor de Tela Texto inicial com o Text na célula central e a aba PROPERTIES mostrando o texto das instruções",
+							caption: "O Text na célula do centro, com as instruções no campo **TEXT**.",
+						},
+					},
+					{
+						text: "Volte à aba **CHILDREN**, clique em **Add Entity** e escolha **Continue Button**. Ele também entra na célula do centro, abaixo do texto. Em **LABEL**, troque `Continue` por `Começar`.",
+						screenshot: {
+							src: "/docs/mos_02d_continuar.png",
+							alt: "Editor de Tela com Text e ContinueButton empilhados na célula central e LABEL igual a Começar em PROPERTIES",
+							caption: "O ContinueButton abaixo do texto, com **LABEL** = `Começar`.",
+						},
+					},
+					{
+						text: "Clique em **← Back** (canto superior esquerdo) para voltar à lista de blocos.",
+						screenshot: [
+							{
+								src: "/docs/mos_02e_botao_back.png",
+								aspectRatio: 350 / 150,
+								alt: "Canto superior esquerdo do Editor de Tela com uma seta vermelha apontando para o botão Back",
+								caption: "O botão **← Back**, no canto superior esquerdo.",
+							},
+							{
+								src: "/docs/mos_02e_voltar.png",
+								aspectRatio: 1110 / 330,
+								alt: "Aba BLOCKS com o bloco Instruções contendo a tela Texto inicial e o selo Runs for 1 row",
+								caption: "De volta à lista: o bloco `Instruções` agora tem a tela `Texto inicial`.",
+							},
+						],
+					},
 				],
-				screenshot: {
-					src: "/docs/mos_02_instrucoes.png",
-					alt: "Tela Texto inicial com Text e ContinueButton empilhados na célula central e PROPERTIES mostrando o texto",
-					caption:
-						"Tela Texto inicial no bloco Instruções: Text e ContinueButton empilhados na célula central, com o texto em PROPERTIES.",
-				},
 				callout: {
 					tone: "info",
 					title: "Executa uma vez",
@@ -177,30 +233,54 @@ export const DOC_PAGES: DocPage[] = [
 				id: "avaliacao-audio",
 				title: "3. Bloco de avaliação: adicione o áudio",
 				steps: [
-					"Clique em **+ Add Block** abaixo do primeiro bloco. Clique no nome `Block 2` e troque por `Avaliação`.",
-					"Dentro de `Avaliação`, **+ Add Step → Screen**. No Editor de Tela, troque `New Screen` por `Nota`.",
-					"Em **CHILDREN → Add Entity**, escolha **Audio Player**. Em **PROPERTIES**, clique no selo **VALUE** ao lado de **AUDIO SOURCE** para trocá-lo por **BINDING** e digite `audio` no campo **Column name**.",
+					{
+						text: "Clique em **+ Add Block** abaixo do primeiro bloco. Clique no nome `Block 2` e troque por `Avaliação`.",
+						screenshot: {
+							src: "/docs/mos_03a_bloco.png",
+							alt: "Aba BLOCKS com os blocos Instruções e Avaliação; Avaliação ainda sem etapas",
+							caption: "O segundo bloco, `Avaliação`, criado abaixo de `Instruções`.",
+						},
+					},
+					{
+						text: "Dentro de `Avaliação`, **+ Add Step → Screen**. No Editor de Tela, troque `New Screen` por `Nota`.",
+						screenshot: {
+							src: "/docs/mos_03b_nota.png",
+							alt: "Editor de Tela vazio da tela Nota, no bloco Avaliação",
+							caption: "A tela `Nota` recém-criada, ainda vazia.",
+						},
+					},
+					{
+						text: "Em **CHILDREN → Add Entity**, escolha **Audio Player**. Em **PROPERTIES**, clique no selo **VALUE** ao lado de **AUDIO SOURCE** para trocá-lo por **BINDING** e digite `audio` no campo **Column name**.",
+						screenshot: {
+							src: "/docs/mos_03_audio.png",
+							alt: "Tela Nota com AudioPlayer na célula central e AUDIO SOURCE em BINDING apontando para a coluna audio",
+							caption:
+								"AudioPlayer na tela Nota com AUDIO SOURCE em BINDING, lendo a coluna `audio` da planilha.",
+						},
+					},
 				],
-				screenshot: {
-					src: "/docs/mos_03_audio.png",
-					alt: "Tela Nota com AudioPlayer na célula central e AUDIO SOURCE em BINDING apontando para a coluna audio",
-					caption:
-						"AudioPlayer na tela Nota com AUDIO SOURCE em BINDING, lendo a coluna `audio` da planilha.",
-				},
 			},
 			{
 				id: "avaliacao-escala",
 				title: "4. Adicione a escala MOS",
 				steps: [
-					"Volte à aba **CHILDREN**, clique em **Add Entity** e escolha **Rating Scale**. Ela entra na célula do centro, abaixo do player. Em **PROMPT**, escreva `Qual a qualidade deste áudio?`.",
-					"Em **SCALE**, as opções vêm com valor e rótulo de `1` a `5`. Troque só os rótulos (o campo da direita) por `1 - Ruim`, `2 - Pobre`, `3 - Razoável`, `4 - Bom` e `5 - Excelente`. Depois, preencha **CONFIRM BUTTON** (ex.: `Confirmar`) e **LOCKED HINT** (ex.: `Ouça o áudio até o fim`).",
+					{
+						text: "Volte à aba **CHILDREN**, clique em **Add Entity** e escolha **Rating Scale**. Ela entra na célula do centro, abaixo do player. Em **PROMPT**, escreva `Qual a qualidade deste áudio?`.",
+						screenshot: {
+							src: "/docs/mos_04a_escala.png",
+							alt: "Tela Nota com AudioPlayer e RatingScale na célula central e PROMPT preenchido em PROPERTIES",
+							caption: "A RatingScale abaixo do player, com o **PROMPT** preenchido.",
+						},
+					},
+					{
+						text: "Em **SCALE**, as opções vêm com valor e rótulo de `1` a `5`. Troque só os rótulos (o campo da direita) por `1 - Ruim`, `2 - Pobre`, `3 - Razoável`, `4 - Bom` e `5 - Excelente`. Depois, preencha **CONFIRM BUTTON** (ex.: `Confirmar`) e **LOCKED HINT** (ex.: `Ouça o áudio até o fim`).",
+						screenshot: {
+							src: "/docs/mos_04_escala.png",
+							alt: "Tela Nota com AudioPlayer e RatingScale na célula central e PROPERTIES com os rótulos MOS preenchidos",
+							caption: "Os rótulos MOS, `Confirmar` e `Ouça o áudio até o fim` preenchidos.",
+						},
+					},
 				],
-				screenshot: {
-					src: "/docs/mos_04_escala.png",
-					alt: "Tela Nota com AudioPlayer e RatingScale na célula central e PROPERTIES com os rótulos MOS preenchidos",
-					caption:
-						"RatingScale adicionada abaixo do AudioPlayer, com os rótulos MOS, Confirmar e Ouça o áudio até o fim.",
-				},
 				callout: {
 					tone: "tip",
 					title: "A nota só libera depois do áudio",
@@ -211,34 +291,83 @@ export const DOC_PAGES: DocPage[] = [
 				id: "avaliacao-comportamentos",
 				title: "5. Ative os comportamentos",
 				steps: [
-					"Ainda na tela `Nota`, abra a aba **BEHAVIORS** e clique em **Advance Rule**. A aba **PROPERTIES** abre: em **WHEN**, escolha **Responses Complete**, para a tela avançar assim que a nota for confirmada.",
-					"Opcional: volte à aba **BEHAVIORS** e clique em **Audio Progress** para o participante ver o progresso no canto da tela (em **PROPERTIES**, você pode trocar **LABEL** para `Áudio`).",
-					"Clique em **← Back** para voltar à lista de blocos.",
+					{
+						text: "Ainda na tela `Nota`: **(1)** abra a aba **BEHAVIORS** e clique em **Advance Rule**. **(2)** A aba **PROPERTIES** abre sozinha: em **WHEN**, escolha **Responses Complete**. Assim a tela avança assim que a nota for confirmada.",
+						screenshot: {
+							src: "/docs/mos_05a_avanco.png",
+							alt: "Editor da tela Nota com marcador 1 na aba BEHAVIORS e marcador 2 no campo WHEN, preenchido com Responses Complete",
+							caption:
+								"**(1)** Aba **BEHAVIORS** → **Advance Rule**. **(2)** Depois do clique, a aba **PROPERTIES** abre: em **WHEN**, escolha **Responses Complete**.",
+						},
+					},
+					{
+						text: "Opcional: volte à aba **BEHAVIORS** e clique em **Audio Progress** para o participante ver o progresso no canto da tela (em **PROPERTIES**, você pode trocar **LABEL** para `Áudio`).",
+						screenshot: {
+							src: "/docs/mos_05_comportamentos.png",
+							alt: "Aba BEHAVIORS com Advance Rule e Audio Progress ativos e suas propriedades ao lado",
+							caption:
+								"Da esquerda para a direita: BEHAVIORS com os dois comportamentos ativos (ponto verde), Advance Rule em Responses Complete e Audio Progress com LABEL = `Áudio`.",
+						},
+					},
+					{
+						text: "Clique em **← Back** para voltar à lista de blocos.",
+						screenshot: {
+							src: "/docs/mos_05c_voltar.png",
+							alt: "Aba BLOCKS com Instruções (tela Texto inicial) e Avaliação (tela Nota), cada um com Runs for 1 row",
+							caption:
+								"Os dois blocos com suas telas. `Avaliação` ainda roda 1 vez: as linhas vêm na planilha.",
+						},
+					},
 				],
-				screenshot: {
-					src: "/docs/mos_05_comportamentos.png",
-					alt: "Aba BEHAVIORS com Advance Rule e Audio Progress ativos e suas propriedades ao lado",
-					caption:
-						"Da esquerda para a direita: BEHAVIORS com os dois comportamentos ativos (ponto verde), Advance Rule em Responses Complete e Audio Progress com LABEL = `Áudio`.",
-				},
 			},
 			{
 				id: "dados",
 				title: "6. Preencha a planilha",
 				steps: [
-					"Abra a aba **DATA** na navegação lateral. Já há duas linhas, uma por bloco (veja a coluna `block`).",
-					"Clique no **+** à direita do último cabeçalho, digite `audio` e tecle **Enter** para criar a coluna.",
-					"**Se os áudios estão na sua biblioteca Medias:** passe o mouse no cabeçalho `audio` e clique no ícone de imagem. Na janela **Fill column with media**, escolha `Avaliação` em **Block**, clique nos áudios na ordem desejada (um número mostra a ordem) e clique em **Fill N rows**. As linhas que faltarem são criadas no bloco `Avaliação`.",
-					"**Se os áudios estão em outro lugar (URLs):** clique em **+ Add trial** até ter uma linha de `Avaliação` por áudio, confira a coluna `block` de cada linha nova e cole uma URL por linha na coluna `audio`.",
+					{
+						text: "Abra a aba **DATA** na navegação lateral. Já há duas linhas, uma por bloco (veja a coluna `block`).",
+						screenshot: {
+							src: "/docs/mos_06a_planilha.png",
+							alt: "Aba DATA com duas linhas, uma para Instruções e outra para Avaliação, e SHUFFLE desligado",
+							caption: "A planilha inicial: uma linha por bloco.",
+						},
+					},
+					{
+						text: "Clique no **+** à direita do último cabeçalho, digite `audio` e tecle **Enter** para criar a coluna.",
+						screenshot: {
+							src: "/docs/mos_06b_coluna.png",
+							alt: "Aba DATA com a coluna audio criada e vazia nas duas linhas",
+							caption: "A coluna `audio` criada, ainda vazia.",
+						},
+					},
+					{
+						text: "**Se os áudios estão na sua biblioteca Medias:** passe o mouse no cabeçalho `audio` e clique no ícone de imagem. Na janela **Fill column with media**, escolha `Avaliação` em **Block**, clique nos áudios na ordem desejada (um número mostra a ordem) e clique em **Fill N rows**. As linhas que faltarem são criadas no bloco `Avaliação`.",
+						screenshot: {
+							src: "/docs/mos_06c_midia.png",
+							alt: "Janela Fill column with media com Block em Avaliação, quatro áudios numerados de 1 a 4 e o botão Fill 4 rows",
+							caption: "A janela **Fill column with media**: os números mostram a ordem escolhida.",
+						},
+					},
+					{
+						text: "**Se os áudios estão em outro lugar (URLs):** clique em **+ Add trial** até ter uma linha de `Avaliação` por áudio, confira a coluna `block` de cada linha nova e cole uma URL por linha na coluna `audio`.",
+						screenshot: {
+							src: "/docs/mos_06d_urls.png",
+							alt: "Aba DATA com a linha 1 de Instruções sem áudio e as linhas 2 a 5 de Avaliação com uma URL cada na coluna audio",
+							caption:
+								"Quatro linhas de `Avaliação`, uma URL por linha. A célula da linha de `Instruções` fica vazia.",
+						},
+					},
 					"Deixe vazia a célula `audio` da linha de `Instruções`: aquele bloco não tem player.",
-					"Em **SHUFFLE**, no topo da aba, escolha **Within group** para que cada participante ouça os áudios em uma ordem diferente.",
+					{
+						text: "Em **SHUFFLE**, no topo da aba, escolha **Within group** para que cada participante ouça os áudios em uma ordem diferente.",
+						screenshot: {
+							src: "/docs/mos_06_planilha.png",
+							alt: "Aba DATA com SHUFFLE em Within group, linha 1 de Instruções e linhas 2 a 5 de Avaliação preenchidas na coluna audio",
+							caption:
+								"A planilha pronta com SHUFFLE em Within group: linha 1 para Instruções e 4 tentativas para Avaliação.",
+						},
+					},
 				],
-				screenshot: {
-					src: "/docs/mos_06_planilha.png",
-					alt: "Aba DATA com SHUFFLE em Within group, linha 1 de Instruções e linhas 2 a 5 de Avaliação preenchidas na coluna audio",
-					caption:
-						"A planilha pronta com SHUFFLE em Within group: linha 1 para Instruções e 4 tentativas para Avaliação.",
-				},
 				callout: {
 					tone: "warning",
 					title: "Em qual bloco o + Add trial coloca a linha",
@@ -249,18 +378,49 @@ export const DOC_PAGES: DocPage[] = [
 				id: "testar",
 				title: "7. Confira, teste e compartilhe",
 				steps: [
-					"Volte à aba **BLOCKS** e confira os selos: `Instruções` deve mostrar **Runs for 1 row** e `Avaliação`, **Runs for N rows** (uma por áudio).",
-					"Clique em **Run** (barra superior) para fazer o experimento como participante. Nada é gravado nesse modo.",
-					"Salve com **Save Experiment**.",
-					"Clique na seta com o nome do projeto (`← Meu projeto`, no canto superior esquerdo) para voltar à lista de experimentos. Abra o menu **⋯** do experimento, escolha **Invite Participants** e clique em **Copy Link**.",
-					"Depois das primeiras sessões, veja e exporte as respostas na aba **RESULTS**.",
+					{
+						text: "Volte à aba **BLOCKS** e confira os selos: `Instruções` deve mostrar **Runs for 1 row** e `Avaliação`, **Runs for N rows** (uma por áudio).",
+						screenshot: {
+							src: "/docs/mos_07_blocos_final.png",
+							alt: "Aba BLOCKS final de Meu primeiro MOS mostrando Instruções (Runs for 1 row) e Avaliação (Runs for 4 rows)",
+							caption:
+								"Experimento completo na aba BLOCKS: Instruções roda 1 vez e Avaliação roda 1 vez para cada áudio da planilha.",
+						},
+					},
+					{
+						text: "Clique em **Run** (barra superior) para fazer o experimento como participante. Nada é gravado nesse modo.",
+						screenshot: {
+							src: "/docs/mos_07b_run.png",
+							alt: "Tela de instruções no modo Run, com o texto das instruções e o botão Começar",
+							caption: "O modo Run mostrando a tela `Texto inicial`, como o participante a vê.",
+						},
+					},
+					{
+						text: "Salve com **Save Experiment**.",
+						screenshot: {
+							src: "/docs/mos_07c_salvo.png",
+							alt: "Barra superior do editor de Meu primeiro MOS sem o aviso Unsaved changes",
+							caption: "Depois de salvar, o aviso **Unsaved changes** some.",
+						},
+					},
+					{
+						text: "Clique na seta com o nome do projeto (`← Meu projeto`, no canto superior esquerdo) para voltar à lista de experimentos. Abra o menu **⋯** do experimento, escolha **Invite Participants** e clique em **Copy Link**.",
+						screenshot: {
+							src: "/docs/mos_07d_convite.png",
+							alt: "Janela Invite Participants com o link do experimento e os botões Open Link e Copy Link",
+							caption:
+								"A janela **Invite Participants**. **Copy Link** copia o endereço para enviar aos participantes.",
+						},
+					},
+					{
+						text: "Depois das primeiras sessões, veja e exporte as respostas na aba **RESULTS**.",
+						screenshot: {
+							src: "/docs/mos_07e_resultados.png",
+							alt: "Aba RESULTS ainda vazia com a mensagem No results yet",
+							caption: "A aba **RESULTS** antes da primeira sessão. As respostas aparecem aqui.",
+						},
+					},
 				],
-				screenshot: {
-					src: "/docs/mos_07_blocos_final.png",
-					alt: "Aba BLOCKS final de Meu primeiro MOS mostrando Instruções (Runs for 1 row) e Avaliação (Runs for 4 rows)",
-					caption:
-						"Experimento completo na aba BLOCKS: Instruções roda 1 vez e Avaliação roda 1 vez para cada áudio da planilha.",
-				},
 			},
 		],
 	},
