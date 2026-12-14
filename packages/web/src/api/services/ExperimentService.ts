@@ -129,7 +129,20 @@ export interface ExperimentResult {
 	trials?: ExperimentTrial[];
 }
 
+export interface ExperimentResponseItem {
+	entityUid: string;
+	kind?: string;
+	value: unknown;
+	score?: number;
+	label?: string;
+	confirmedAfterMs?: number;
+}
+
 export interface ExperimentStep {
+	screen?: { kind: string; name: string };
+	audios?: { source?: string; label?: string; shownColumn?: string }[];
+	responseItems?: ExperimentResponseItem[];
+	timing?: { durationMs?: number };
 	screenUid: string;
 	rowUid?: string;
 	advanceReason?: string;
@@ -138,7 +151,9 @@ export interface ExperimentStep {
 	responses?: Record<string, unknown>;
 	audioTelemetry?: Record<string, unknown>;
 	responseTelemetry?: Record<string, unknown>;
-	extras?: Record<string, unknown>;
+	extras?: Record<string, unknown> & {
+		gazeSummary?: { sampleCount: number; validSampleCount: number };
+	};
 }
 
 

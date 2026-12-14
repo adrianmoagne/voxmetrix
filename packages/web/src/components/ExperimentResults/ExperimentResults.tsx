@@ -3,7 +3,14 @@ import { Typography, Button, Spinner } from "@leux/ui";
 import { Download, ChevronDown, ChevronUp } from "react-feather";
 import { format } from "date-fns";
 import { ExperimentService } from "@/api/services/ExperimentService";
-import type { ExperimentResult, ExperimentTrial } from "@/api/services/ExperimentService";
+import type { ExperimentTrial } from "@/api/services/ExperimentService";
+import {
+  getHighlights,
+  resultsCsv,
+  toResultSession,
+  trialType as inferTrialType,
+  type ResultSession,
+} from "./resultTrials";
 import S from "./ExperimentResults.styles";
 
 interface ExperimentResultsProps {
@@ -13,8 +20,6 @@ interface ExperimentResultsProps {
 }
 
 type QuadrantKey = "a" | "b" | "c" | "d";
-type TrialType = "mos" | "eyetracking" | "textHighlighting";
-
 const DEFAULT_QUADRANT_METRIC = {
   fixation_time_ms: 0,
   fixation_percentage: 0,
@@ -25,12 +30,7 @@ const toNumberOrZero = (value: unknown): number => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
-const getResultTrials = (result: ExperimentResult): ExperimentTrial[] => result.trials ?? [];
-
-const getQuadrantMetric = (
-  trial: ExperimentTrial,
-  key: QuadrantKey
-) => {
+const getQuadrantMetric = (trial: ExperimentTrial, key: QuadrantKey) => {
   const metric = trial.quadrant_metrics?.[key];
   return {
     fixation_time_ms: toNumberOrZero(
@@ -44,58 +44,8 @@ const getQuadrantMetric = (
 
 const getTargetMetric = (value: unknown): number => toNumberOrZero(value);
 
-interface HighlightItem {
-  start: number;
-  end: number;
-  text: string;
-}
-
-const getHighlights = (response: unknown): HighlightItem[] => {
-  if (response && typeof response === "object" && "highlights" in response) {
-    const highlights = (response as { highlights?: unknown }).highlights;
-    return Array.isArray(highlights) ? (highlights as HighlightItem[]) : [];
-  }
-  return [];
-};
-
-/** Infer trial type from its data shape */
-const inferTrialType = (trial: ExperimentTrial): TrialType => {
-  // Check for text highlighting response
-  if (
-    trial.response &&
-    typeof trial.response === "object" &&
-    "highlights" in trial.response
-  ) {
-    return "textHighlighting";
-  }
-  // Check for eye tracking data (targets or quadrant_metrics)
-  if (
-    (trial.targets && trial.targets.length > 0) ||
-    trial.quadrant_metrics
-  ) {
-    return "eyetracking";
-  }
-  // Default: MOS / simple rating
-  return "mos";
-};
-
-/** Determine dominant trial type for summary columns */
-const inferDominantType = (results: ExperimentResult[]): TrialType => {
-  const counts: Record<TrialType, number> = { mos: 0, eyetracking: 0, textHighlighting: 0 };
-  for (const r of results) {
-    for (const t of getResultTrials(r)) {
-      counts[inferTrialType(t)]++;
-    }
-  }
-  if (counts.textHighlighting > 0) return "textHighlighting";
-  if (counts.eyetracking > 0) return "eyetracking";
-  return "mos";
-};
-
-const ExperimentResults: React.FC<ExperimentResultsProps> = ({
-  experimentId,
-}) => {
-  const [results, setResults] = useState<ExperimentResult[]>([]);
+const ExperimentResults: React.FC<ExperimentResultsProps> = ({ experimentId }) => {
+  const [results, setResults] = useState<ResultSession[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [expandedResult, setExpandedResult] = useState<string | null>(null);
@@ -105,7 +55,7 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
       try {
         setLoading(true);
         const response = await ExperimentService.fetchResults(experimentId);
-        setResults(response.data.data || []);
+        setResults(response.data.data.map(toResultSession));
       } catch (err) {
         console.error("Failed to fetch results:", err);
         setError("Failed to load results");
@@ -116,8 +66,6 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
 
     fetchData();
   }, [experimentId]);
-
-  const dominantType = inferDominantType(results);
 
   // Listed results leave gaze data out; the export has it.
   const exportToJSON = async () => {
@@ -142,43 +90,7 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
   const exportToCSV = () => {
     if (results.length === 0) return;
 
-    // Build CSV per-trial using inferred type
-    let csvContent =
-      "Participant,Trial Type,Screen ID,Audio ID,Response,Response Time (ms),Highlights Count,Highlighted Text,Target,Fixation %,Fixation Time (ms),Trial Time (ms),Quad A Time (ms),Quad A %,Quad B Time (ms),Quad B %,Quad C Time (ms),Quad C %,Quad D Time (ms),Quad D %\n";
-
-    results.forEach((result) => {
-      getResultTrials(result).forEach((trial) => {
-        const participantName = result.participantEmail || result.participantName || "Anonymous";
-        const trialType = inferTrialType(trial);
-
-        if (trialType === "textHighlighting") {
-          const highlights = getHighlights(trial.response);
-          const highlightedText = highlights.map((h) => `[${h.start}-${h.end}]: "${h.text}"`).join("; ");
-          csvContent += `"${participantName}","textHighlighting","${trial.screen_id}","${trial.audio_id || ""}","",${trial.rt || ""},${highlights.length},"${highlightedText}","","","","","","","","","","","",""\n`;
-        } else if (trialType === "eyetracking") {
-          const quadA = getQuadrantMetric(trial, "a");
-          const quadB = getQuadrantMetric(trial, "b");
-          const quadC = getQuadrantMetric(trial, "c");
-          const quadD = getQuadrantMetric(trial, "d");
-
-          if (trial.targets && trial.targets.length > 0) {
-            trial.targets.forEach((target) => {
-              const fixPct = getTargetMetric(target.fixation_percentage);
-              const fixTime = getTargetMetric(target.fixation_time_ms);
-              const totalTime = getTargetMetric(target.total_trial_time_ms);
-              csvContent += `"${participantName}","eyetracking","${trial.screen_id}","${trial.audio_id || ""}","${trial.response || ""}",${trial.rt || ""},"","","${target.selector}",${fixPct},${fixTime},${totalTime},${quadA.fixation_time_ms},${quadA.fixation_percentage},${quadB.fixation_time_ms},${quadB.fixation_percentage},${quadC.fixation_time_ms},${quadC.fixation_percentage},${quadD.fixation_time_ms},${quadD.fixation_percentage}\n`;
-            });
-          } else {
-            csvContent += `"${participantName}","eyetracking","${trial.screen_id}","${trial.audio_id || ""}","${trial.response || ""}",${trial.rt || ""},"","","","","","",${quadA.fixation_time_ms},${quadA.fixation_percentage},${quadB.fixation_time_ms},${quadB.fixation_percentage},${quadC.fixation_time_ms},${quadC.fixation_percentage},${quadD.fixation_time_ms},${quadD.fixation_percentage}\n`;
-          }
-        } else {
-          // MOS
-          csvContent += `"${participantName}","mos","${trial.screen_id}","${trial.audio_id || ""}","${trial.response || ""}",${trial.rt || ""},"","","","","","","","","","","","","",""\n`;
-        }
-      });
-    });
-
-    const blob = new Blob([csvContent], { type: "text/csv" });
+    const blob = new Blob([resultsCsv(results)], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -193,52 +105,43 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
     setExpandedResult(expandedResult === resultId ? null : resultId);
   };
 
-  const calculateAverageResponse = (result: ExperimentResult) => {
-    const trials = getResultTrials(result);
-    const numericResponses = trials
-      .map((t) => {
-        if (typeof t.response === "number") return t.response;
-        if (typeof t.response === "string") {
-          const match = t.response.match(/^(\d+)/);
-          return match ? parseInt(match[1], 10) : null;
-        }
-        return null;
-      })
-      .filter((r): r is number => r !== null);
-
-    if (numericResponses.length === 0) return "N/A";
-    const avg =
-      numericResponses.reduce((a, b) => a + b, 0) / numericResponses.length;
-    return avg.toFixed(2);
-  };
-
-  const getSummaryLabel = () => {
-    if (dominantType === "textHighlighting") return "Avg Highlights";
-    if (dominantType === "eyetracking") return "Avg Fixation";
-    return "Avg Rating";
-  };
-
-  const getSummaryValue = (result: ExperimentResult) => {
-    const trials = getResultTrials(result);
-    if (dominantType === "textHighlighting") {
-      return `${(trials.reduce(
-        (acc, t) => acc + getHighlights(t.response).length,
-        0
-      ) / (trials.length || 1)).toFixed(1)}`;
+  const getSummaryValue = ({ trials }: ResultSession) => {
+    if (!trials.length) return "N/A";
+    const type = inferTrialType(trials[0]);
+    if (trials.some((trial) => inferTrialType(trial) !== type)) return "Mixed";
+    if (type === "textHighlighting") {
+      const total = trials.reduce((sum, t) => sum + getHighlights(t).length, 0);
+      return `${(total / trials.length).toFixed(1)} avg highlights`;
     }
-    if (dominantType === "eyetracking") {
-      return `${(trials.reduce(
-        (acc, t) =>
-          acc +
-          (t.targets?.reduce(
-            (a, tgt) => a + getTargetMetric(tgt.fixation_percentage),
-            0
-          ) || 0) /
-          (t.targets?.length || 1),
-        0
-      ) / trials.length || 0).toFixed(1)}%`;
+    if (type === "eyetracking") {
+      const gaze = trials.flatMap((t) => (t.gaze ? [t.gaze] : []));
+      if (gaze.length) {
+        const valid = gaze.reduce((sum, g) => sum + g.validSampleCount, 0);
+        const total = gaze.reduce((sum, g) => sum + g.sampleCount, 0);
+        return `${valid} / ${total} valid samples`;
+      }
+      const targets = trials.flatMap((t) => t.targets ?? []);
+      if (!targets.length) return "N/A";
+      const sum = targets.reduce((acc, t) => acc + getTargetMetric(t.fixation_percentage), 0);
+      return `${(sum / targets.length).toFixed(1)}% avg fixation`;
     }
-    return calculateAverageResponse(result);
+    if (type === "xab") {
+      const counts = new Map<string, number>();
+      for (const { chosenColumn } of trials) {
+        const choice = chosenColumn ?? "Other";
+        counts.set(choice, (counts.get(choice) ?? 0) + 1);
+      }
+      return Array.from(counts, ([name, count]) => `${name}: ${count}`).join(", ") || "N/A";
+    }
+    const ratings = trials.flatMap((t) => {
+      if (t.scores?.length) return t.scores;
+      if (typeof t.response === "number") return [t.response];
+      const match = typeof t.response === "string" && t.response.match(/^(-?\d+(?:\.\d+)?)/);
+      return match ? [Number(match[1])] : [];
+    });
+    if (!ratings.length) return "N/A";
+    const avg = ratings.reduce((sum, value) => sum + value, 0) / ratings.length;
+    return `${avg.toFixed(2)} avg rating`;
   };
 
   if (loading) {
@@ -294,24 +197,16 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
               Total Trials
             </Typography>
             <Typography variant="h3">
-              {results.reduce((acc, r) => acc + getResultTrials(r).length, 0)}
+              {results.reduce((acc, r) => acc + r.trials.length, 0)}
             </Typography>
           </S.StatCard>
         </S.Stats>
         <S.ExportButtons>
-          <Button
-            colorScheme="secondary"
-            variant="outlined"
-            onClick={exportToCSV}
-          >
+          <Button colorScheme="secondary" variant="outlined" onClick={exportToCSV}>
             <Download size={16} />
             &nbsp; Export CSV
           </Button>
-          <Button
-            colorScheme="secondary"
-            variant="outlined"
-            onClick={exportToJSON}
-          >
+          <Button colorScheme="secondary" variant="outlined" onClick={exportToJSON}>
             <Download size={16} />
             &nbsp; Export JSON
           </Button>
@@ -330,27 +225,22 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
             Trials
           </Typography>
           <Typography variant="caption" textColor="placeholder">
-            {getSummaryLabel()}
+            Summary
           </Typography>
         </S.TableHeader>
 
         {results.map((result) => (
           <div key={result._id}>
-            <S.TableRow
-              clickable
-              onClick={() => toggleExpand(result._id)}
-            >
+            <S.TableRow clickable onClick={() => toggleExpand(result._id)}>
               <Typography variant="body-2">
                 {result.participantEmail || result.participantName || "Anonymous"}
               </Typography>
               <Typography variant="body-2">
                 {format(new Date(result.completedAt), "MMM d, yyyy HH:mm")}
               </Typography>
-              <Typography variant="body-2">{getResultTrials(result).length}</Typography>
+              <Typography variant="body-2">{result.trials.length}</Typography>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <Typography variant="body-2">
-                  {getSummaryValue(result)}
-                </Typography>
+                <Typography variant="body-2">{getSummaryValue(result)}</Typography>
                 {expandedResult === result._id ? (
                   <ChevronUp size={16} />
                 ) : (
@@ -361,46 +251,55 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
 
             {expandedResult === result._id && (
               <S.TrialsSection style={{ padding: "0 24px 16px" }}>
-                {getResultTrials(result).map((trial, idx) => {
+                {result.trials.map((trial, idx) => {
                   const trialType = inferTrialType(trial);
                   return (
                     <S.TrialCard key={idx}>
                       <S.TrialHeader>
                         <Typography variant="caption">
-                          Trial {trial.trial_index + 1} - Screen: {trial.screen_id?.slice(-6) || "N/A"}
+                          Trial {trial.trial_index + 1} - Screen:{" "}
+                          {trial.screenName || trial.screen_id?.slice(-6) || "N/A"}
                         </Typography>
-                        {trial.rt && (
+                        {trial.rt != null && (
                           <Typography variant="caption" textColor="placeholder">
-                            RT: {trial.rt}ms
+                            RT: {Math.round(trial.rt)}ms
                           </Typography>
                         )}
                       </S.TrialHeader>
 
-                      {trialType === "textHighlighting" ? (
+                      {trial.response != null && typeof trial.response !== "object" && (
+                        <Typography variant="body-1">
+                          Response: <strong>{String(trial.response)}</strong>
+                          {trial.chosenColumn && ` (${trial.chosenColumn})`}
+                        </Typography>
+                      )}
+                      {(trialType === "textHighlighting" || trial.highlights) && (
                         <>
                           <Typography variant="body-2">
-                            Highlights: {getHighlights(trial.response).length}
+                            Highlights: {getHighlights(trial).length}
                           </Typography>
-                          {getHighlights(trial.response).length > 0 && (
+                          {getHighlights(trial).length > 0 && (
                             <S.GazeStats>
-                              {getHighlights(trial.response).map((h, hIdx) => (
+                              {getHighlights(trial).map((h, hIdx) => (
                                 <S.GazeStat key={hIdx}>
                                   <Typography variant="caption" textColor="placeholder">
                                     [{h.start}-{h.end}]
                                   </Typography>
-                                  <Typography variant="body-2">
-                                    "{h.text}"
-                                  </Typography>
+                                  <Typography variant="body-2">"{h.text}"</Typography>
                                 </S.GazeStat>
                               ))}
                             </S.GazeStats>
                           )}
                         </>
-                      ) : trialType === "eyetracking" ? (
+                      )}
+                      {trialType === "eyetracking" && (
                         <>
-                          <Typography variant="body-2">
-                            Response: {trial.response != null ? String(trial.response) : "N/A"}
-                          </Typography>
+                          {trial.gaze && (
+                            <Typography variant="body-2">
+                              Valid gaze samples: {trial.gaze.validSampleCount} /{" "}
+                              {trial.gaze.sampleCount}
+                            </Typography>
+                          )}
                           {trial.targets && trial.targets.length > 0 && (
                             <S.GazeStats>
                               {trial.targets.map((target, tIdx) => (
@@ -409,7 +308,8 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
                                     {target.selector}
                                   </Typography>
                                   <Typography variant="body-2">
-                                    {getTargetMetric(target.fixation_percentage).toFixed(1)}% fixation
+                                    {getTargetMetric(target.fixation_percentage).toFixed(1)}%
+                                    fixation
                                   </Typography>
                                   <Typography variant="caption" textColor="placeholder">
                                     {getTargetMetric(target.fixation_time_ms)}ms /{" "}
@@ -419,34 +319,34 @@ const ExperimentResults: React.FC<ExperimentResultsProps> = ({
                               ))}
                             </S.GazeStats>
                           )}
-                          <S.GazeStats>
-                            {([
-                              ["a", "A (top-left)"],
-                              ["b", "B (top-right)"],
-                              ["c", "C (bottom-left)"],
-                              ["d", "D (bottom-right)"],
-                            ] as [QuadrantKey, string][]).map(([quadrantKey, label]) => {
-                              const metric = getQuadrantMetric(trial, quadrantKey);
-                              return (
-                                <S.GazeStat key={`quadrant-${quadrantKey}`}>
-                                  <Typography variant="caption" textColor="placeholder">
-                                    Quadrant {label}
-                                  </Typography>
-                                  <Typography variant="body-2">
-                                    {metric.fixation_percentage.toFixed(1)}% fixation
-                                  </Typography>
-                                  <Typography variant="caption" textColor="placeholder">
-                                    {metric.fixation_time_ms}ms
-                                  </Typography>
-                                </S.GazeStat>
-                              );
-                            })}
-                          </S.GazeStats>
+                          {trial.quadrant_metrics && (
+                            <S.GazeStats>
+                              {(
+                                [
+                                  ["a", "A (top-left)"],
+                                  ["b", "B (top-right)"],
+                                  ["c", "C (bottom-left)"],
+                                  ["d", "D (bottom-right)"],
+                                ] as [QuadrantKey, string][]
+                              ).map(([quadrantKey, label]) => {
+                                const metric = getQuadrantMetric(trial, quadrantKey);
+                                return (
+                                  <S.GazeStat key={`quadrant-${quadrantKey}`}>
+                                    <Typography variant="caption" textColor="placeholder">
+                                      Quadrant {label}
+                                    </Typography>
+                                    <Typography variant="body-2">
+                                      {metric.fixation_percentage.toFixed(1)}% fixation
+                                    </Typography>
+                                    <Typography variant="caption" textColor="placeholder">
+                                      {metric.fixation_time_ms}ms
+                                    </Typography>
+                                  </S.GazeStat>
+                                );
+                              })}
+                            </S.GazeStats>
+                          )}
                         </>
-                      ) : (
-                        <Typography variant="body-1">
-                          Response: <strong>{trial.response != null ? String(trial.response) : "N/A"}</strong>
-                        </Typography>
                       )}
                     </S.TrialCard>
                   );

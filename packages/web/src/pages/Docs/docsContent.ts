@@ -183,11 +183,20 @@ export const DOC_PAGES: DocPage[] = [
 					},
 					{
 						text: "Dentro dele, **+ Add Step → Screen**. O Editor de Tela abre na hora; troque `New Screen` (campo do alto à esquerda) por `Texto inicial`.",
-						screenshot: {
-							src: "/docs/mos_02b_add_step.png",
-							alt: "Menu do botão Add Step aberto com as opções Screen, Fixation, Calibration, Validation e Feedback",
-							caption: "O menu **+ Add Step**. Escolha **Screen**.",
-						},
+						screenshotLayout: "stack",
+						screenshot: [
+							{
+								src: "/docs/mos_02b_add_step.png",
+								alt: "Menu do botão Add Step aberto com as opções Screen, Fixation, Calibration, Validation e Feedback",
+								caption: "O menu **+ Add Step**. Escolha **Screen**.",
+							},
+							{
+								src: "/docs/mos_02b_texto_inicial.png",
+								alt: "Editor da tela Texto inicial com a grade 3×3 vazia e a aba CHILDREN aberta",
+								caption:
+									"Após renomear a tela, confira o nome `Texto inicial` no campo à esquerda. A grade ainda está vazia.",
+							},
+						],
 					},
 					{
 						text: "Na aba **CHILDREN**, clique em **Add Entity** e escolha **Text**. Ele entra na célula do centro e a aba **PROPERTIES** abre: escreva as instruções no campo **TEXT** (ex.: `Você vai ouvir alguns áudios e dar uma nota de 1 a 5 para cada um.`).",
@@ -266,7 +275,8 @@ export const DOC_PAGES: DocPage[] = [
 								src: "/docs/mos_03c_valor_binding.png",
 								compact: true,
 								alt: "Painel PROPERTIES do AudioPlayer com uma seta vermelha apontando para o selo VALUE ao lado de AUDIO SOURCE",
-								caption: "Clique no selo **VALUE** ao lado de **AUDIO SOURCE** para trocá-lo por **BINDING**.",
+								caption:
+									"Clique no selo **VALUE** ao lado de **AUDIO SOURCE** para trocá-lo por **BINDING**.",
 							},
 							{
 								src: "/docs/mos_03_audio.png",
@@ -311,12 +321,22 @@ export const DOC_PAGES: DocPage[] = [
 				steps: [
 					{
 						text: "Ainda na tela `Nota`: **(1)** abra a aba **BEHAVIORS** e clique em **Advance Rule**. **(2)** A aba **PROPERTIES** abre sozinha: em **WHEN**, escolha **Responses Complete**. Assim a tela avança assim que a nota for confirmada.",
-						screenshot: {
-							src: "/docs/mos_05a_avanco.png",
-							alt: "Editor da tela Nota com marcador 1 na aba BEHAVIORS e marcador 2 no campo WHEN, preenchido com Responses Complete",
-							caption:
-								"**(1)** Aba **BEHAVIORS** → **Advance Rule**. **(2)** Depois do clique, a aba **PROPERTIES** abre: em **WHEN**, escolha **Responses Complete**.",
-						},
+						screenshotLayout: "stack",
+						screenshot: [
+							{
+								src: "/docs/mos_05a_advance_rule.png",
+								alt: "Aba BEHAVIORS com a opção Advance Rule destacada em vermelho",
+								caption:
+									"**(1)** Em **BEHAVIORS**, clique em **Advance Rule**, a segunda opção da lista.",
+								compact: true,
+							},
+							{
+								src: "/docs/mos_05a_avanco.png",
+								alt: "Editor da tela Nota com marcador 1 na aba BEHAVIORS e marcador 2 no campo WHEN, preenchido com Responses Complete",
+								caption:
+									"**(2)** Em **PROPERTIES**, confira se **WHEN** está em **Responses Complete**.",
+							},
+						],
 					},
 					{
 						text: "Opcional: volte à aba **BEHAVIORS** e clique em **Audio Progress** para o participante ver o progresso no canto da tela (em **PROPERTIES**, você pode trocar **LABEL** para `Áudio`).",
@@ -359,7 +379,7 @@ export const DOC_PAGES: DocPage[] = [
 						},
 					},
 					{
-						text: "**Se os áudios estão na sua biblioteca Medias:** passe o mouse no cabeçalho `audio` e clique no ícone de imagem. Na janela **Fill column with media**, escolha `Avaliação` em **Block**, clique nos áudios na ordem desejada (um número mostra a ordem) e clique em **Fill N rows**. As linhas que faltarem são criadas no bloco `Avaliação`.",
+						text: "Escolha **apenas uma opção** para preencher a coluna `audio`. Se você tem links externos, vá para o passo 4. **Opção A — Biblioteca Medias.** Passe o mouse no cabeçalho `audio` e clique no ícone de imagem. Na janela **Fill column with media**, escolha `Avaliação` em **Block**, clique nos áudios na ordem desejada (um número mostra a ordem) e clique em **Fill N rows**. O VoxMetrix cria as linhas que faltarem em `Avaliação`. Continue no passo 5 desta seção.",
 						screenshot: {
 							src: "/docs/mos_06c_midia.png",
 							alt: "Janela Fill column with media com Block em Avaliação, quatro áudios numerados de 1 a 4 e o botão Fill 4 rows",
@@ -367,12 +387,12 @@ export const DOC_PAGES: DocPage[] = [
 						},
 					},
 					{
-						text: "**Se os áudios estão em outro lugar (URLs):** clique em **+ Add trial** até ter uma linha de `Avaliação` por áudio, confira a coluna `block` de cada linha nova e cole uma URL por linha na coluna `audio`.",
+						text: "**Opção B — Links externos.** Clique em **+ Add trial** até ter uma linha de `Avaliação` por áudio, confira a coluna `block` de cada linha nova e cole uma URL por linha na coluna `audio`.",
 						screenshot: {
 							src: "/docs/mos_06d_urls.png",
 							alt: "Aba DATA com a linha 1 de Instruções sem áudio e as linhas 2 a 5 de Avaliação com uma URL cada na coluna audio",
 							caption:
-								"Quatro linhas de `Avaliação`, uma URL por linha. A célula da linha de `Instruções` fica vazia.",
+								"Os links da imagem são ilustrativos. Use links diretos para os seus áudios e teste se eles abrem em uma janela anônima.",
 						},
 					},
 					"Deixe vazia a célula `audio` da linha de `Instruções`: aquele bloco não tem player.",
@@ -406,19 +426,20 @@ export const DOC_PAGES: DocPage[] = [
 						},
 					},
 					{
-						text: "Clique em **Run** (barra superior) para fazer o experimento como participante. Nada é gravado nesse modo.",
-						screenshot: {
-							src: "/docs/mos_07b_run.png",
-							alt: "Tela de instruções no modo Run, com o texto das instruções e o botão Começar",
-							caption: "O modo Run mostrando a tela `Texto inicial`, como o participante a vê.",
-						},
-					},
-					{
-						text: "Salve com **Save Experiment**.",
+						text: "Antes de testar, clique em **Save Experiment** e espere o aviso **Unsaved changes** desaparecer. Assim, se um áudio não carregar, você poderá recarregar a página sem perder as alterações.",
 						screenshot: {
 							src: "/docs/mos_07c_salvo.png",
 							alt: "Barra superior do editor de Meu primeiro MOS sem o aviso Unsaved changes",
 							caption: "Depois de salvar, o aviso **Unsaved changes** some.",
+						},
+					},
+					{
+						text: "Clique em **Run** e, na tela **Welcome to the Experiment**, clique em **Next** para ver as instruções. As respostas do teste não são salvas.",
+						screenshot: {
+							src: "/docs/mos_07b_run.png",
+							alt: "Tela de instruções no modo Run, com o texto das instruções e o botão Começar",
+							caption:
+								"Na tela `Texto inicial`, clique em **Começar**. Ouça cada áudio até o fim e confirme a nota. Ao ver **Preview Complete**, clique em **Back to Editor**.",
 						},
 					},
 					{
@@ -491,14 +512,16 @@ export const DOC_PAGES: DocPage[] = [
 				title: "1. Crie um projeto",
 				steps: [
 					"No menu lateral, clique em **Projects**.",
-					"Clique em **Create New**. Na janela **New Project**, escreva um nome (ex.: `Meu projeto`) e clique em **Create**.",
-					"O projeto aparece na lista. Clique no nome dele para abri-lo.",
+					{
+						text: "Clique em **Create New**. Na janela **New Project**, escreva um nome (ex.: `Meu projeto`).",
+						screenshot: {
+							src: "/docs/eyemos_01_novo_projeto.png",
+							alt: "Janela New Project com o campo Name preenchido e o botão Create",
+							caption: "A janela New Project. Só o nome é obrigatório.",
+						},
+					},
+					"Clique em **Create** e, na lista de projetos, clique no nome do projeto para abri-lo.",
 				],
-				screenshot: {
-					src: "/docs/eyemos_01_novo_projeto.png",
-					alt: "Janela New Project com o campo Name preenchido e o botão Create",
-					caption: "A janela New Project. Só o nome é obrigatório.",
-				},
 			},
 			{
 				id: "experimento-eyemos",
@@ -525,32 +548,36 @@ export const DOC_PAGES: DocPage[] = [
 				steps: [
 					"Clique em **+ Add Block**. Aparece um bloco chamado `Block 1`.",
 					"Clique no nome `Block 1` e troque por `Instruções`.",
-					"Dentro do bloco, clique em **+ Add Step**. Abre um menu com os tipos de etapa.",
+					{
+						text: "Dentro do bloco, clique em **+ Add Step**. Abre um menu com os tipos de etapa.",
+						screenshot: {
+							src: "/docs/eyemos_03_bloco_instrucoes.png",
+							alt: "Bloco Instruções com o menu Add Step aberto: Screen, Fixation, Calibration, Validation e Feedback",
+							caption:
+								"O bloco já renomeado para Instruções e o menu Add Step aberto. Screen é uma tela que você monta; as outras etapas são prontas.",
+						},
+					},
 					"Escolha **Screen**. O Editor de Tela abre na mesma hora (próximo passo).",
 				],
-				screenshot: {
-					src: "/docs/eyemos_03_bloco_instrucoes.png",
-					alt: "Bloco Instruções com o menu Add Step aberto: Screen, Fixation, Calibration, Validation e Feedback",
-					caption:
-						"O bloco já renomeado para Instruções e o menu Add Step aberto. Screen é uma tela que você monta; as outras etapas são prontas.",
-				},
 			},
 			{
 				id: "tela-boas-vindas-eyemos",
 				title: "4. Renomeie a tela para Boas-vindas e adicione um componente",
 				steps: [
 					"No Editor de Tela, o campo do alto à esquerda mostra `New Screen`. Clique nele e troque por `Boas-vindas`.",
-					"A tela é uma grade de 3x3 células. Para adicionar algo, use o painel da direita: aba **CHILDREN** → **Add Entity**.",
+					{
+						text: "A tela é uma grade de 3x3 células. Para adicionar algo, use o painel da direita: aba **CHILDREN** → **Add Entity**.",
+						screenshot: {
+							src: "/docs/eyemos_04_catalogo.png",
+							alt: "Janela Add Entity com Audio Player, Image, Text, Rating Scale, Text Highlighter e Continue Button",
+							caption:
+								"A janela Add Entity, aberta pelo botão Add Entity da aba CHILDREN. É aqui que você escolhe cada componente da tela.",
+						},
+					},
 					"Na janela **Add Entity**, escolha **Text**.",
 					"O componente aparece na célula do centro e já fica selecionado, com suas opções na aba **PROPERTIES**.",
 					"Para mudar o componente de lugar, com ele selecionado, clique em uma célula vazia (ela aparece tracejada, com um **+**). Clique na célula do meio, no alto.",
 				],
-				screenshot: {
-					src: "/docs/eyemos_04_catalogo.png",
-					alt: "Janela Add Entity com Audio Player, Image, Text, Rating Scale, Text Highlighter e Continue Button",
-					caption:
-						"A janela Add Entity, aberta pelo botão Add Entity da aba CHILDREN. É aqui que você escolhe cada componente da tela.",
-				},
 			},
 			{
 				id: "instrucoes-texto-eyemos",
@@ -558,15 +585,17 @@ export const DOC_PAGES: DocPage[] = [
 				steps: [
 					"Com o Text do alto selecionado, escreva `Bem-vindo(a)!` no campo **TEXT** e coloque `28` em **FONT SIZE**.",
 					"Adicione outro **Text** (**CHILDREN** → **Add Entity** → **Text**) e deixe-o na célula do centro. Em **TEXT**, escreva a tarefa. Por exemplo: `Para cada voz, olhe para a imagem que combina com ela: o humano ou o robô. Antes de cada áudio, olhe para a cruz no centro da tela.` Use `20` em **FONT SIZE**.",
-					"Volte à aba **CHILDREN**, clique em **Add Entity → Continue Button** e mova-o para a célula do meio, embaixo. Em **LABEL**, escreva `Começar`.",
+					{
+						text: "Volte à aba **CHILDREN**, clique em **Add Entity → Continue Button** e mova-o para a célula do meio, embaixo. Em **LABEL**, escreva `Começar`.",
+						screenshot: {
+							src: "/docs/eyemos_05_boas_vindas.png",
+							alt: "Tela Boas-vindas com um Text no alto, um Text no centro e o ContinueButton embaixo; PROPERTIES mostra LABEL = Começar",
+							caption:
+								"A tela Boas-vindas pronta: título no alto, tarefa no centro e o botão embaixo, selecionado, com LABEL = Começar.",
+						},
+					},
 					"Clique em **← Back** (no alto, à esquerda) para voltar aos blocos.",
 				],
-				screenshot: {
-					src: "/docs/eyemos_05_boas_vindas.png",
-					alt: "Tela Boas-vindas com um Text no alto, um Text no centro e o ContinueButton embaixo; PROPERTIES mostra LABEL = Começar",
-					caption:
-						"A tela Boas-vindas pronta: título no alto, tarefa no centro e o botão embaixo, selecionado, com LABEL = Começar.",
-				},
 				callout: {
 					tone: "tip",
 					title: "Destaque palavras",
@@ -693,17 +722,19 @@ export const DOC_PAGES: DocPage[] = [
 				id: "testar-eyemos",
 				title: "11. Confira, teste e compartilhe",
 				steps: [
-					"Clique em **Save Experiment** e volte à aba **BLOCKS**. O bloco `Avaliação` deve mostrar **Runs for 4 rows**.",
+					{
+						text: "Clique em **Save Experiment** e volte à aba **BLOCKS**. O bloco `Avaliação` deve mostrar **Runs for 4 rows**.",
+						screenshot: {
+							src: "/docs/eyemos_11_blocos_final.png",
+							alt: "Aba BLOCKS final: Instruções com Boas-vindas, Calibration e Validation (Runs for 1 row); Avaliação com Tentativa (Runs for 4 rows)",
+							caption:
+								"O experimento completo. O selo à direita de cada bloco mostra quantas vezes ele roda: Instruções uma vez, Avaliação uma vez por áudio.",
+						},
+					},
 					"Clique em **Run** para fazer o teste completo como participante, com calibração. Nada é gravado nesse modo.",
 					"Clique em `← Meu projeto` (canto superior esquerdo) para voltar à página do projeto, abra o menu **⋯** do experimento, escolha **Invite Participants** e clique em **Copy Link** para enviar aos participantes.",
 					"Depois das primeiras sessões, abra a aba **RESULTS** e exporte em **JSON**: lá estão o olhar de cada tentativa e o lado em que cada imagem apareceu.",
 				],
-				screenshot: {
-					src: "/docs/eyemos_11_blocos_final.png",
-					alt: "Aba BLOCKS final: Instruções com Boas-vindas, Calibration e Validation (Runs for 1 row); Avaliação com Tentativa (Runs for 4 rows)",
-					caption:
-						"O experimento completo. O selo à direita de cada bloco mostra quantas vezes ele roda: Instruções uma vez, Avaliação uma vez por áudio.",
-				},
 				callout: {
 					tone: "warning",
 					title: "Peça ao participante para não recarregar a página",
@@ -771,15 +802,17 @@ export const DOC_PAGES: DocPage[] = [
 				id: "criar-xab",
 				title: "1. Crie o projeto e o experimento",
 				steps: [
-					"Em **Projects**, clique em **Create New**, escreva o nome do projeto (ex.: `Meu projeto`) e clique em **Create**.",
-					"Clique no projeto na lista para abri-lo e depois em **New Experiment**. O editor abre na aba **BLOCKS**.",
+					{
+						text: "Em **Projects**, clique em **Create New** e escreva o nome do projeto (ex.: `Meu projeto`).",
+						screenshot: {
+							src: "/docs/eyemos_01_novo_projeto.png",
+							alt: "Janela New Project com o campo Name preenchido com Meu projeto e o botão Create",
+							caption: "A janela New Project. Só o nome é obrigatório.",
+						},
+					},
+					"Clique em **Create**. Abra o projeto na lista e clique em **New Experiment**. O editor abre na aba **BLOCKS**.",
 					"Na barra superior, clique no nome `New Experiment` e troque por `Meu primeiro XAB`. Salve com **Save Experiment** (ou `Ctrl+S`) de vez em quando: nada é salvo sozinho.",
 				],
-				screenshot: {
-					src: "/docs/eyemos_01_novo_projeto.png",
-					alt: "Janela New Project com o campo Name preenchido com Meu projeto e o botão Create",
-					caption: "A janela New Project. Só o nome é obrigatório.",
-				},
 			},
 			{
 				id: "instrucoes-xab",
@@ -789,15 +822,17 @@ export const DOC_PAGES: DocPage[] = [
 					"Dentro dele, **+ Add Step → Screen**. No Editor de Tela, troque `New Screen` por `Boas-vindas`.",
 					"Em **CHILDREN → Add Entity**, escolha **Text** e escreva a tarefa no campo **TEXT**. Por exemplo: `Em cada tela você vai ouvir uma **referência X** e duas amostras, **A** e **B**. Indique qual amostra é **mais semelhante** à referência X. Ouça os três áudios até o fim antes de responder.` Use `20` em **FONT SIZE**.",
 					"Opcional: adicione outro **Text**, mova-o para a célula do meio, no alto, e escreva `Bem-vindo(a)!` com `28` em **FONT SIZE**.",
-					"Volte à aba **CHILDREN**, clique em **Add Entity → Continue Button**, mova-o para a célula do meio, embaixo, e troque **LABEL** por `Começar`.",
+					{
+						text: "Volte à aba **CHILDREN**, clique em **Add Entity → Continue Button**, mova-o para a célula do meio, embaixo, e troque **LABEL** por `Começar`.",
+						screenshot: {
+							src: "/docs/xab_02_instrucoes.png",
+							alt: "Tela Boas-vindas com título opcional no alto, instruções selecionadas no centro e botão Começar embaixo",
+							caption:
+								"Antes de voltar aos blocos, confira as instruções no centro e o botão **Começar** embaixo. Neste exemplo, o título opcional está no alto e o texto central foi selecionado para mostrar suas propriedades.",
+						},
+					},
 					"Clique em **← Back** para voltar à lista de blocos.",
 				],
-				screenshot: {
-					src: "/docs/xab_02_instrucoes.png",
-					alt: "Tela Boas-vindas com o Text das instruções no centro e o ContinueButton embaixo",
-					caption:
-						"A tela Boas-vindas: instruções no centro e o botão Começar embaixo. O bloco roda uma vez, pois tem 1 linha na planilha.",
-				},
 			},
 			{
 				id: "referencia-xab",
@@ -921,27 +956,30 @@ export const DOC_PAGES: DocPage[] = [
 				id: "testar-xab",
 				title: "8. Confira, teste e compartilhe",
 				steps: [
-					"Volte à aba **BLOCKS**: `Instruções` deve mostrar **Runs for 1 row** e `Avaliação`, **Runs for N rows** (uma por frase).",
+					{
+						text: "Clique em **Save Experiment** e volte à aba **BLOCKS**. O bloco `Instruções` deve mostrar **Runs for 1 row** e `Avaliação`, **Runs for N rows** (uma por frase).",
+						screenshot: {
+							src: "/docs/xab_08_blocos_final.png",
+							alt: "Aba BLOCKS final de Meu primeiro XAB: Instruções (Runs for 1 row) e Avaliação com Comparação (Runs for 4 rows)",
+							caption:
+								"O experimento completo: Instruções roda uma vez e Avaliação roda uma vez para cada frase da planilha.",
+						},
+					},
 					"Clique em **Run** para fazer o teste como participante. Nada é gravado nesse modo.",
-					"Salve com **Save Experiment**, clique em `← Meu projeto`, abra o menu **⋯** do experimento, escolha **Invite Participants** e clique em **Copy Link**.",
+					"Ao concluir o teste, clique em **Back to Editor** e depois em `← Meu projeto`, abra o menu **⋯** do experimento, escolha **Invite Participants** e clique em **Copy Link**.",
 				],
-				screenshot: {
-					src: "/docs/xab_08_blocos_final.png",
-					alt: "Aba BLOCKS final de Meu primeiro XAB: Instruções (Runs for 1 row) e Avaliação com Comparação (Runs for 4 rows)",
-					caption:
-						"O experimento completo: Instruções roda uma vez e Avaliação roda uma vez para cada frase da planilha.",
-				},
 			},
 			{
 				id: "analise-xab",
 				title: "9. Leia os resultados",
 				paragraphs: [
-					"A resposta gravada é a **posição** escolhida: valor `1` para A e `2` para B. Para saber qual **sistema** o participante preferiu, cruze a resposta com o sorteio daquela tentativa.",
+					"Reabra o experimento e entre em **RESULTS**. No **Export CSV**, a coluna `Response` mostra a posição escolhida e `Chosen Column` identifica o sistema que tocou nessa posição.",
 				],
 				bullets: [
-					"No **Export JSON**, cada tentativa guarda o sorteio do Shuffle Stimuli: para cada player, a coluna que ele tocou (`shownColumn`). Se a resposta foi `A` e o player A tocou `sistema_2`, o participante escolheu o sistema 2.",
-					"Some as escolhas por sistema e divida pelo total de tentativas para obter a taxa de preferência de cada um (50% indica que os dois soam igualmente próximos da referência).",
-					"Use a coluna `frase` para agrupar as respostas por frase.",
+					"Para conferir o sorteio, clique em **Export JSON** e descompacte o arquivo `.json.gz`. Para analisar apenas sessões concluídas, ignore as que têm `status` igual a `in_progress`.",
+					"Em `steps`, use as tentativas da tela `Comparação`. Em `responseItems`, a resposta indica a posição escolhida (`1` para A e `2` para B). Em `audios`, procure o player com o mesmo `label` e leia `shownColumn`. Se a resposta foi A e o player A tocou `sistema_2`, conte uma escolha para o sistema 2.",
+					"Divida o número de escolhas de cada sistema pelo total de respostas válidas. Se houver apenas duas opções, 50% para cada sistema indica que ambos foram escolhidos com a mesma frequência na amostra. Esse resultado, por si só, não demonstra equivalência.",
+					"No JSON, use `row.values.frase` para agrupar as respostas por frase.",
 				],
 			},
 			{
@@ -2413,11 +2451,11 @@ export const DOC_PAGES: DocPage[] = [
 					rows: [
 						[
 							"Export CSV",
-							"Uma linha por tentativa: participante, tipo, tela, áudio, resposta, tempo de resposta e, quando há rastreamento, o resumo de fixação. Bom para uma primeira olhada em planilha.",
+							"Resumo das sessões concluídas com participante, tela, áudio, resposta e tempo de resposta. Nas tentativas com rastreamento ocular, confira o total de amostras e quantas são válidas. Para analisar o olhar quadro a quadro, use **Export JSON**.",
 						],
 						[
 							"Export JSON",
-							"Arquivo `.json.gz` com tudo: respostas, telemetria de áudio e de resposta, sorteios do Shuffle Stimuli, condição do participante e dados de olhar quadro a quadro. Use para a análise.",
+							"Arquivo `.json.gz` com respostas, telemetria, sorteios do Shuffle Stimuli, condição do participante e dados de olhar quadro a quadro. Diferentemente da lista em RESULTS, inclui também sessões em andamento (`status` igual a `in_progress`).",
 						],
 					],
 				},
