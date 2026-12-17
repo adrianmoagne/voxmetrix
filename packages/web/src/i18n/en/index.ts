@@ -34,6 +34,10 @@ const en = {
 			ConfirmPassword: "Confirm Password",
 		},
 	},
+	AudioPlayer: {
+		PlaybackFailed: "Couldn’t play the audio. Check your connection or the audio link.",
+		Retry: "Try again",
+	},
 	Medias: {
 		Title: "Medias",
 		Subtitle: "See all your images and audio files.",

@@ -1,12 +1,7 @@
-import {
-	useRef,
-	useState,
-	useEffect,
-	useImperativeHandle,
-	forwardRef,
-	useCallback,
-} from "react";
+import { useRef, useState, useEffect, useImperativeHandle, forwardRef, useCallback } from "react";
+import { Box, Button } from "@leux/ui";
 import { Play, Pause } from "react-feather";
+import { useI18nContext } from "@/i18n/i18n-react";
 import { createWebAudioTrack, type WebAudioTrack } from "@/utils/webAudioPlayback";
 
 interface AudioPlayerProps {
@@ -19,7 +14,7 @@ interface AudioPlayerProps {
 	onPause?: () => void;
 }
 
-export interface  AudioPlayerHandle {
+export interface AudioPlayerHandle {
 	play: () => Promise<void>;
 	pause: () => void;
 	getTrack: () => WebAudioTrack | null;
@@ -27,7 +22,9 @@ export interface  AudioPlayerHandle {
 
 const AudioPlayer = forwardRef<AudioPlayerHandle, AudioPlayerProps>(
 	({ src, autoPlay = false, hidden = false, onEnded, onPlaying, onPause }, ref) => {
+		const { LL } = useI18nContext();
 		const [isPlaying, setIsPlaying] = useState(false);
+		const [playbackFailed, setPlaybackFailed] = useState(false);
 		const trackRef = useRef<WebAudioTrack | null>(null);
 		const progressFillRef = useRef<HTMLDivElement | null>(null);
 		const onEndedRef = useRef(onEnded);
@@ -50,6 +47,7 @@ const AudioPlayer = forwardRef<AudioPlayerHandle, AudioPlayerProps>(
 			const track = createWebAudioTrack(src);
 			trackRef.current = track;
 			setIsPlaying(false);
+			setPlaybackFailed(false);
 			setBarProgress(0);
 
 			track.setOnProgress(setBarProgress);
@@ -64,8 +62,6 @@ const AudioPlayer = forwardRef<AudioPlayerHandle, AudioPlayerProps>(
 				setBarProgress(100);
 				onEndedRef.current?.();
 			});
-
-			void track.preload().catch(console.error);
 
 			return () => {
 				track.setOnProgress(null);
@@ -87,23 +83,24 @@ const AudioPlayer = forwardRef<AudioPlayerHandle, AudioPlayerProps>(
 			getTrack: () => trackRef.current,
 		}));
 
+		const requestAudio = useCallback((track: WebAudioTrack, action: "preload" | "play") => {
+			setPlaybackFailed(false);
+			void track[action]().catch((error) => {
+				if (trackRef.current !== track) return;
+				console.error(error);
+				setPlaybackFailed(true);
+			});
+		}, []);
+
 		useEffect(() => {
-			if (!autoPlay || !trackRef.current) return;
+			const track = trackRef.current;
+			if (!track || !src.trim()) return;
 
-			let cancelled = false;
-
-			trackRef.current
-				.preload()
-				.then(() => {
-					if (!cancelled) return trackRef.current?.play();
-				})
-				.catch(console.error);
-
+			requestAudio(track, autoPlay ? "play" : "preload");
 			return () => {
-				cancelled = true;
-				trackRef.current?.pause();
+				if (autoPlay) track.pause();
 			};
-		}, [autoPlay, src]);
+		}, [autoPlay, src, requestAudio]);
 
 		const togglePlay = () => {
 			const track = trackRef.current;
@@ -114,9 +111,26 @@ const AudioPlayer = forwardRef<AudioPlayerHandle, AudioPlayerProps>(
 				setIsPlaying(false);
 				onPauseRef.current?.();
 			} else {
-				track.play().catch(console.error);
+				requestAudio(track, "play");
 			}
 		};
+
+		// A hidden player must still offer recovery if autoplay fails after fixation.
+		if (playbackFailed && (!hidden || autoPlay)) {
+			return (
+				<Box flex flexDirection="column" alignItems="center" flexGap={8}>
+					<p role="alert">{LL.AudioPlayer.PlaybackFailed()}</p>
+					<Button
+						type="button"
+						colorScheme="primary"
+						buttonProps={{ autoFocus: hidden }}
+						onClick={togglePlay}
+					>
+						{LL.AudioPlayer.Retry()}
+					</Button>
+				</Box>
+			);
+		}
 
 		if (hidden) {
 			return null;

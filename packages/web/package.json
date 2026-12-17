@@ -8,6 +8,7 @@
 		"start": "vite --port=3001",
 		"build": "tsc -b && vite build",
 		"lint": "eslint .",
+		"test:audio": "node --experimental-transform-types --test tests/webAudioPlayback.test.mjs",
 		"test:results": "node --experimental-strip-types --test tests/resultTrials.test.mjs",
 		"preview": "vite preview",
 		"typesafe-i18n": "typesafe-i18n",

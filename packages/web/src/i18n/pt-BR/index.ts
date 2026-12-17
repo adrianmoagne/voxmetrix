@@ -33,6 +33,10 @@ const pt_BR = {
 			ConfirmPassword: "Confirmar senha",
 		},
 	},
+	AudioPlayer: {
+		PlaybackFailed: "Não foi possível reproduzir o áudio. Verifique sua conexão ou o link do áudio.",
+		Retry: "Tentar novamente",
+	},
 	Medias: {
 		Title: "Mídias",
 		Subtitle: "Veja todas as suas imagens e arquivos de áudio.",

@@ -1,3 +1,5 @@
+import { resolveStudyAudioUrl } from "./studyAudioUrls.ts";
+
 /**
  * Web Audio playback — full decode into memory, sample-accurate timing via AudioContext.
  *
@@ -148,7 +150,8 @@ export const resumeAudioContext = async (
 	return context;
 };
 
-export const loadAudioBuffer = async (src: string): Promise<AudioBuffer> => {
+export const loadAudioBuffer = async (source: string): Promise<AudioBuffer> => {
+	const src = resolveStudyAudioUrl(source);
 	const cached = bufferCache.get(src);
 	if (cached) {
 		return cached;
@@ -179,6 +182,8 @@ export type WebAudioProgressListener = (progressPercent: number) => void;
 
 export class WebAudioTrack {
 	private buffer: AudioBuffer | null = null;
+	private playRequestId = 0;
+	private disposed = false;
 	private durationSec = 0;
 	private source: AudioBufferSourceNode | null = null;
 	private startedAtContextTime = 0;
@@ -284,9 +289,11 @@ export class WebAudioTrack {
 	}
 
 	async preload(): Promise<void> {
-		if (this.buffer) return;
-		this.buffer = await loadAudioBuffer(this.src);
-		this.durationSec = this.buffer.duration;
+		if (this.buffer || this.disposed) return;
+		const buffer = await loadAudioBuffer(this.src);
+		if (this.disposed) return;
+		this.buffer = buffer;
+		this.durationSec = buffer.duration;
 	}
 
 	/** Seconds elapsed in the current clip, or null when not actively playing. */
@@ -301,16 +308,15 @@ export class WebAudioTrack {
 	}
 
 	async play(): Promise<void> {
-		await resumeAudioContext(this.context);
-		await this.preload();
-
-		if (!this.buffer) {
+		if (this.disposed || this.playing) {
 			return;
 		}
 
-		if (this.playing) {
-			return;
-		}
+		const requestId = ++this.playRequestId;
+		await Promise.all([resumeAudioContext(this.context), this.preload()]);
+
+		// A pause, cleanup, or newer Play can supersede this request during the download.
+		if (requestId !== this.playRequestId || !this.buffer) return;
 
 		if (this.ended) {
 			this.ended = false;
@@ -360,6 +366,7 @@ export class WebAudioTrack {
 	}
 
 	pause(): void {
+		this.playRequestId++;
 		if (!this.playing) return;
 
 		const position = this.getPlaybackTime();
@@ -374,6 +381,7 @@ export class WebAudioTrack {
 	}
 
 	stop(): void {
+		this.playRequestId++;
 		this.closeSegment(this.context.currentTime, "stopped");
 		this.stopSource();
 		this.playing = false;
@@ -383,6 +391,8 @@ export class WebAudioTrack {
 	}
 
 	dispose(): void {
+		this.disposed = true;
+		this.playRequestId++;
 		this.closeSegment(this.context.currentTime, "disposed");
 		this.stopSource();
 		this.playing = false;

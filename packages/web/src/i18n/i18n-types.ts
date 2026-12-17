@@ -112,6 +112,16 @@ type RootTranslation = {
 			ConfirmPassword: string
 		}
 	}
+	AudioPlayer: {
+		/**
+		 * C​o​u​l​d​n​’​t​ ​p​l​a​y​ ​t​h​e​ ​a​u​d​i​o​.​ ​C​h​e​c​k​ ​y​o​u​r​ ​c​o​n​n​e​c​t​i​o​n​ ​o​r​ ​t​h​e​ ​a​u​d​i​o​ ​l​i​n​k​.
+		 */
+		PlaybackFailed: string
+		/**
+		 * T​r​y​ ​a​g​a​i​n
+		 */
+		Retry: string
+	}
 	Medias: {
 		/**
 		 * M​e​d​i​a​s
@@ -490,6 +500,16 @@ export type TranslationFunctions = {
 			 */
 			ConfirmPassword: () => LocalizedString
 		}
+	}
+	AudioPlayer: {
+		/**
+		 * Couldn’t play the audio. Check your connection or the audio link.
+		 */
+		PlaybackFailed: () => LocalizedString
+		/**
+		 * Try again
+		 */
+		Retry: () => LocalizedString
 	}
 	Medias: {
 		/**
